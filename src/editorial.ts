@@ -141,8 +141,8 @@ export function pagination(req: Request, total: number, size: number) {
       i <= 2 ||
       i > last - 2 ||
       Math.abs(i - page) <= 3 ||
-      (page <= 6 && i <= 9) ||
-      (page > last - 6 && i > last - 9)
+      (page <= 7 && i <= 10) ||
+      (page > last - 7 && i > last - 10)
     )
       numbers.push(i);
   }

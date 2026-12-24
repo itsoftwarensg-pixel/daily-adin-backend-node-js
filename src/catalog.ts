@@ -274,6 +274,8 @@ for (const resource of resources) {
       req.body,
       newPlace ? "district_id " + columns : columns,
     );
+    if (slug === "division") data.meta_keywords ??= "";
+    if (slug === "category" || slug === "special-category") data.sorting ??= 0;
     const required = scroll
       ? ["type", "heading"]
       : newPlace

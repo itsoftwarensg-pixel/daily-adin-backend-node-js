@@ -328,6 +328,7 @@ news.get(
       editing_by_id: users,
     };
     const tables = {
+      secondary_category_ids: "bn_categories",
       category_id: "bn_categories",
       sub_category_id: "bn_sub_categories",
       special_category_id: "bn_special_categories",
@@ -353,10 +354,18 @@ news.get(
     }
     function resolveValue(field: string, value: unknown) {
       if (value == null || value === "") return "(Empty)";
-      if (!Object.hasOwn(lookup, field)) return value;
+      if (!Object.hasOwn(lookup, field))
+        return typeof value === "object" ? JSON.stringify(value) : value;
+      const prefix = ["TagIDs", "tag_ids", "secondary_category_ids"].includes(
+        field,
+      )
+        ? "#"
+        : ["created_by", "updated_by", "editing_by_id"].includes(field)
+          ? "User ID: "
+          : "ID: ";
       return String(value)
         .split(",")
-        .map((id) => lookup[field].find((r) => r.id == id)?.name ?? "ID: " + id)
+        .map((id) => lookup[field].find((r) => r.id == id)?.name ?? prefix + id)
         .join(", ");
     }
     render(req, res, "bn-content/history", {

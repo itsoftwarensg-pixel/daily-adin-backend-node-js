@@ -59,17 +59,19 @@ const sessions = new FileStore({
   retries: 1,
 });
 // Windows may briefly lock a session file when another request reads it.
-const writeSession = sessions.set.bind(sessions);
-sessions.set = (id, data, callback) => {
-  function persist(attempt: number) {
-    writeSession(id, data, (error) => {
-      if (error?.code === "EPERM" && attempt < 4) {
-        setTimeout(() => persist(attempt + 1), 25 * (attempt + 1));
-      } else callback?.(error);
-    });
-  }
-  persist(0);
-};
+for (const operation of ["set", "touch"] as const) {
+  const writeSession = sessions[operation]!.bind(sessions);
+  sessions[operation] = (id, data, callback) => {
+    function persist(attempt: number) {
+      writeSession(id, data, (error) => {
+        if (error?.code === "EPERM" && attempt < 4) {
+          setTimeout(() => persist(attempt + 1), 25 * (attempt + 1));
+        } else callback?.(error);
+      });
+    }
+    persist(0);
+  };
+}
 app.use(
   session({
     name: "dailyadin.node",

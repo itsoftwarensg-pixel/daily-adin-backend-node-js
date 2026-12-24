@@ -23,3 +23,11 @@ The application reads DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME and DB_PASSWORD
 ## Production process for the current phase
 
 Install dependencies and build as above. Set NODE_ENV=production, APP_URL to the public HTTPS admin origin and PORT to the private upstream port. Set the shared upload path and allow the service user to write the private .local directory. Run one PM2 process from the project directory with pm2 start dist/server.js --name dailyadin-admin and persist it using pm2 save. The login counters are in memory per process. Configure the local reverse proxy to terminate TLS and forward the original Host, overwrite X-Forwarded-Proto with the incoming scheme and X-Forwarded-For with the client IP, then proxy to 127.0.0.1:4100. Keep the main Laravel site serving the remaining routes during verification.
+## Phase 2 verification
+
+The same start command now serves the editorial pages on /dashboard. Use the Bangla, Scroll News and Configuration sidebar groups. Category management and Menu Management require role 1. Publishing requires role 1, 2 or 6. The team, writer, tag management and report screens are scheduled for Phase 3.
+
+- Test the category filters, article editor, CKEditor image upload, tags, lock cancellation, preview links, status toggle and history. The news DELETE action mirrors the empty Laravel action. It leaves the article in place.
+- Check category and subcategory lists, special categories, location filters, menu JSON and both scroll types. Division and district creation and all three location deletions return 403.
+- FRONTEND_URL controls article links. CACHE_PREFIX must match Laravel's database cache prefix. Configure NEWS_REVALIDATION_URL and NEWS_REVALIDATION_SECRET together to enable frontend notifications. The local environment has no notification endpoint.
+- Write tests used MariaDB temporary tables and an isolated upload folder. The running app uses the shared database and shared uploads. Edits from the running app persist.

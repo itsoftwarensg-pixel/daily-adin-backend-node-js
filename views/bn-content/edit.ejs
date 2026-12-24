@@ -1,0 +1,484 @@
+<!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Content
+            <small>Edit </small>
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="<%= '/dashboard/bn-content' %>"><i class="fa fa-dashboard fa-fw"></i>All Content</a></li>
+            <li class="active">Edit Content</li>
+        </ol>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-md-10 col-md-offset-1">
+                <div class="box box-primary">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Edit Content</h3>
+                    </div>
+                    <form role="form" action="<%= '/dashboard/bn-content/' + bnContent?.id + '' %>"
+                        method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="_token" value="<%= csrf %>">
+                        <input type="hidden" name="_method" value="PUT">
+
+                        <!-- pagination page carry -->
+                        <input type="hidden" name="page" value="<%= request('page') %>">
+
+                        <div class="box-body">
+                            <div class="row">
+                                
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Content Category</label>
+                                        <select name="category_id" id="primaryCategory" class="form-control select2"
+                                            style="font-size: 1.1em;" onchange="getSubCatListBN(this);">
+                                            <% for (const [key, category] of categories.entries()) { %>
+                                                <option value="<%= category?.id %>" <%= (old('category_id', bnContent?.category_id) == category?.id) ? 'selected' : '' %>>
+                                                    <%= category?.name %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['category_id']) { %><span style="color: red;"><%= errors['category_id'] %></span><% } %>
+                                    </div>
+                                </div>
+                                
+                                <input type="hidden" name="previous_category_id" value="<%= bnContent?.category_id %>">
+
+                                
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Home Position</label>
+                                        <select name="category_home_position" id="category_home_position"
+                                            class="form-control" style="font-size: 1.1em;">
+                                            <option value="1" <%= (bnContent?.category_home_position == 1) ? 'selected' : '' %>>None</option>
+                                            <% for (let i = 2; i <= 16; i++) { %>
+                                                <option value="<%= i %>" <%= (i == (categoryHomeIndexPosition !== null ? categoryHomeIndexPosition : null)) ? 'selected' : '' %>>
+                                                    Position-<%= i - 1 %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['category_home_position']) { %><span style="color: red;"><%= errors['category_home_position'] %></span><% } %>
+                                    </div>
+                                </div>
+
+                                
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Inner Position</label>
+                                        <select name="category_inner_position" id="category_inner_position"
+                                            class="form-control" style="font-size: 1.1em;">
+                                            <option value="1" <%= (bnContent?.category_inner_position == 1) ? 'selected' : '' %>>None</option>
+                                            <% for (let i = 2; i <= 6; i++) { %>
+                                                <option value="<%= i %>" <%= (i == (categoryInnerIndexPosition !== null ? categoryInnerIndexPosition : null)) ? 'selected' : '' %>>
+                                                    Position-<%= i - 1 %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['category_inner_position']) { %><span style="color: red;"><%= errors['category_inner_position'] %></span><% } %>
+                                    </div>
+                                </div>
+
+                                
+                                <div class="col-sm-12" id="datepickerWrapper"
+                                    style="<%= bnContent?.category_id == '51' ? 'display:block' : 'display:none' %>">
+                                    <div class="form-group well well-sm">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                
+                                                <label>ePaper Date</label>
+                                                <input type="date" id="e_paper_date" name="e_paper_date"
+                                                    class="form-control" value="<%= bnContent.e_paper_date %>" />
+                                                <% if (errors['e_paper_date']) { %><span style="color: red;"><%= errors['e_paper_date'] %></span><% } %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        <label>Secondary Category</label>
+                                        <select name="secondary_category_ids[]" id="secondaryCategory" multiple=""
+                                            class="form-control select2" data-select2-id="secondaryCategory" tabindex="-1"
+                                            aria-hidden="true">
+                                            <% for (const [key, category] of categories.entries()) { %>
+                                                <option value="<%= category?.id %>" <%= (secondaryCategoryIds.includes(String(category?.id))) ? 'selected' : '' %>>
+                                                    <%= category?.name %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['secondary_category_ids']) { %><span style="color: red;"><%= errors['secondary_category_ids'] %></span><% } %>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Sub Category&nbsp;<span class="fa fa-spinner fa-spin ajaxLoader text-danger"
+                                                style="display:none;"></span></label>
+                                        <select name="sub_category_id" id="subCategory" class="form-control select2"
+                                            style="font-size: 1.1em;">
+                                            <option value="1">NONE</option>
+                                            <% for (const [key, subCategory] of subCategories.entries()) { %>
+                                                <option value="<%= subCategory?.id %>" <%= (bnContent?.sub_category_id == subCategory?.id) ? 'selected' : '' %>>
+                                                    <%= subCategory?.name %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['sub_category_id']) { %><span style="color: red;"><%= errors['sub_category_id'] %></span><% } %>
+                                    </div>
+                                </div>
+
+                                
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Sub Category Position</label>
+                                        <select name="sub_category_id_pos" class="form-control" style="font-size: 1.1em;">
+                                            <option value="1" <%= (bnContent?.sub_category_id_pos == 1) ? 'selected' : '' %>>None</option>
+                                            <% for (let i = 2; i <= 10; i++) { %>
+                                                <option value="<%= i %>" <%= (bnContent?.sub_category_id_pos == i) ? 'selected' : '' %>>
+                                                    Top-<%= i - 1 %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['sub_category_id_pos']) { %><span style="color: red;"><%= errors['sub_category_id_pos'] %></span><% } %>
+                                    </div>
+                                </div>
+
+                                
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>District</label>
+                                        <select name="district_id" id="district" class="form-control select2"
+                                            style="font-size: 1.1em;" onchange="getUpazliaListByDistrict(this);">
+                                            <option value="">-- জেলা --</option>
+                                            <% for (const [key, district] of districts.entries()) { %>
+                                                <option value="<%= district?.id %>" <%= (bnContent?.district_id == district?.id) ? 'selected' : '' %>>
+                                                    <%= district?.name_bn %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['district_id']) { %><span style="color: red;"><%= errors['district_id'] %></span><% } %>
+                                    </div>
+                                </div>
+
+                                
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Special Category</label>
+                                        <select name="special_category_id" id="specialCategory" class="form-control"
+                                            style="font-size: 1.1em;">
+                                            <% for (const [key, category] of specialCategories.entries()) { %>
+                                                <option value="<%= category?.id %>" <%= (bnContent?.special_category_id == category?.id) ? 'selected' : '' %>>
+                                                    <%= category?.name %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['special_category_id']) { %><span style="color: red;"><%= errors['special_category_id'] %></span><% } %>
+                                    </div>
+                                </div>
+
+                                
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Special Category Position</label>
+                                        <select name="special_category_position" class="form-control"
+                                            style="font-size: 1.1em;">
+                                            <option value="1" <%= (bnContent?.special_category_position == 1) ? 'selected' : '' %>>None</option>
+                                            <% for (let i = 2; i <= 13; i++) { %>
+                                                <option value="<%= i %>" <%= (i == (leadIndexPosition !== null ? leadIndexPosition : null)) ? 'selected' : '' %>>
+                                                    Position-<%= i - 1 %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['special_category_position']) { %><span style="color: red;"><%= errors['special_category_position'] %></span><% } %>
+                                    </div>
+                                </div>
+
+                                
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label>Upazila&nbsp;<span class="fa fa-spinner fa-spin ajaxLoader text-danger"
+                                                style="display:none;"></span></label>
+                                        <select name="upazila_id" id="upazila" class="form-control select2"
+                                            style="font-size: 1.1em;">
+                                            <option value="">--উপজেলা--</option>
+                                            <% for (const [key, upazila] of upazilas.entries()) { %>
+                                                <option value="<%= upazila?.id %>" <%= (bnContent?.upazila_id == upazila?.id) ? 'selected' : '' %>>
+                                                    <%= upazila?.name_bn %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['upazila_id']) { %><span style="color: red;"><%= errors['upazila_id'] %></span><% } %>
+                                    </div>
+                                </div>
+                            </div>
+
+                            
+                            <div class="form-group">
+                                <label for="sub_heading">Content Sub Heading</label>
+                                <input type="text" class="form-control" id="sub_heading" name="sub_heading"
+                                    value="<%= bnContent?.sub_heading %>">
+                                <% if (errors['sub_heading']) { %><span style="color: red;"><%= errors['sub_heading'] %></span><% } %>
+                            </div>
+
+                            
+                            <div class="form-group">
+                                <label for="heading">Content Heading &nbsp;<small class="text-red"><i
+                                            class="fa fa-asterisk"></i></small></label>
+                                <input type="text" class="form-control" id="heading" name="heading"
+                                    value="<%= bnContent?.heading %>" style="font-size:16px;" required>
+                                <% if (errors['heading']) { %><span style="color: red;"><%= errors['heading'] %></span><% } %>
+                            </div>
+
+                            
+                            <div class="form-group token-input-custom-wrapper">
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <label for="tags">Tags</label>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="text-right">
+                                            <a href="<%= '/dashboard/tag/create' %>" target="_blank"
+                                                class="btn btn-success btn-xs">Add Tag</a>
+                                            <a href="<%= '/dashboard/tag' %>" target="_blank"
+                                                class="btn btn-info btn-xs">All Tags</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="text" class="form-control" id="tags" name="tags"
+                                    style="width:100%">
+                                <% if (errors['tags']) { %><span style="color: red;"><%= errors['tags'] %></span><% } %>
+                            </div>
+
+                            
+                            <div class="row">
+                                
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="writer_id">Listed Writer</label>
+                                        <select name="writer_id" id="writer" class="form-control select2"
+                                            style="font-size: 1.1em;">
+                                            <% for (const [key, writer] of writers.entries()) { %>
+                                                <option value="<%= writer?.id %>" <%= (bnContent?.writer_id == writer?.id) ? 'selected' : '' %>>
+                                                    <%= writer?.name %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['writer_id']) { %><span style="color: red;"><%= errors['writer_id'] %></span><% } %>
+                                    </div>
+                                </div>
+
+                                
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="writers">Guest Writer</label>
+                                        <input type="text" class="form-control" id="writers" name="writers"
+                                            value="<%= bnContent?.writers %>">
+                                        <% if (errors['writers']) { %><span style="color: red;"><%= errors['writers'] %></span><% } %>
+                                    </div>
+                                </div>
+
+                                
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="initial">Initial</label>
+                                        <input type="text" class="form-control" id="initial" name="initial"
+                                            value="<%= bnContent?.initial %>">
+                                        <% if (errors['initial']) { %><span style="color: red;"><%= errors['initial'] %></span><% } %>
+                                    </div>
+                                </div>
+                            </div>
+
+                            
+                            <div class="form-group">
+                                <label for="content_brief" style="cursor: pointer;" data-toggle="collapse"
+                                    data-target="#briefBox">
+                                    Brief/Intro (Click to Expand) <i class="fa fa-angle-down"></i>
+                                </label>
+                                <% if (errors['content_brief']) { %><span style="color: red;"><%= errors['content_brief'] %></span><% } %>
+                                <div id="briefBox" class="collapse <%= bnContent?.content_brief ? 'in' : '' %>">
+                                    <textarea class="form-control" id="content_brief" name="content_brief" placeholder="Short Brief"
+                                        style="resize: vertical; min-height: 100px;"><%= bnContent?.content_brief %></textarea>
+                                </div>
+                            </div>
+
+                            
+                            <div class="form-group">
+                                <label for="content_details">Description</label>
+                                <% if (errors['content_details']) { %><span style="color: red;"><%= errors['content_details'] %></span><% } %>
+                                <textarea class="form-control ckEditor" id="content_details" name="content_details" placeholder="Description"
+                                    style="resize: vertical; min-height: 400px;"><%= bnContent?.content_details %></textarea>
+                            </div>
+
+                            <div class="row">
+                                
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <label for="bg_image_path">Image</label>
+                                        <input type="file" id="bg_image_path" name="bg_image_path"
+                                            onchange="getPreview('bg_image_path','photoPreview', 'none')">
+                                        <p class="help-block text-red">Max 600KB. (1200x630)</p>
+                                        <% if (errors['bg_image_path']) { %><span style="color: red;"><%= errors['bg_image_path'] %></span><% } %>
+                                    </div>
+
+                                    
+                                    <div class="form-group">
+                                        <label for="bg_image_caption">Image Caption</label>
+                                        <input type="text" class="form-control" id="bg_image_caption"
+                                            name="bg_image_caption" value="<%= bnContent?.bg_image_caption %>">
+                                        <% if (errors['bg_image_caption']) { %><span style="color: red;"><%= errors['bg_image_caption'] %></span><% } %>
+                                    </div>
+
+                                    
+                                    <div class="form-group">
+                                        <label for="video_path">Video Path</label>
+                                        <input type="text" class="form-control" id="video_path" name="video_path"
+                                            value="<%= bnContent?.video_path %>">
+                                        <% if (errors['video_path']) { %><span style="color: red;"><%= errors['video_path'] %></span><% } %>
+                                    </div>
+
+                                    
+                                    <div class="form-group">
+                                        <label for="sound_path">Sound Path</label>
+                                        <input type="text" class="form-control" id="sound_path" name="sound_path"
+                                            value="<%= bnContent?.sound_path %>">
+                                        <% if (errors['sound_path']) { %><span style="color: red;"><%= errors['sound_path'] %></span><% } %>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <div class="form-group text-right">
+                                        <label for="photoPreview">Preview</label>
+                                        <img src="<%= bnContent?.bg_image_path ? asset('uploads/' +  bnContent?.bg_image_path) : asset('adminAssets/no_image.png') %>"
+                                            class="img-responsive img-thumbnail" id="photoPreview" alt="Preview"
+                                            title="Default Image" style="width: 100%" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            
+                            <div>
+                                
+                                <div class="form-group">
+                                    <label for="meta_title">Meta Title</label>
+                                    <input type="text" class="form-control" id="meta_title" name="meta_title"
+                                        placeholder="Meta title" value="<%= bnContent?.meta_title %>">
+                                    <% if (errors['meta_title']) { %><span style="color: red;"><%= errors['meta_title'] %></span><% } %>
+                                </div>
+
+                                
+                                <div class="form-group">
+                                    <label for="meta_keywords">Meta Keywords</label>
+                                    <input type="text" class="form-control" id="meta_keywords" name="meta_keywords"
+                                        placeholder="Meta keywords" value="<%= bnContent?.meta_keywords %>">
+                                    <% if (errors['meta_keywords']) { %><span style="color: red;"><%= errors['meta_keywords'] %></span><% } %>
+                                </div>
+
+                                
+                                <div class="form-group">
+                                    <label for="meta_description">Meta Description</label>
+                                    <% if (errors['meta_description']) { %><span style="color: red;"><%= errors['meta_description'] %></span><% } %>
+                                    <textarea class="form-control" id="meta_description" name="meta_description" placeholder="Meta Description"
+                                        style="resize: vertical; min-height: 100px;"><%= bnContent?.meta_description %></textarea>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label for="show_content">Show Content?</label>
+                                        <div class="well well-sm">
+                                            <div class="radio" style="display:flex">
+                                                <% for (const status of yesNo) { %>
+                                                    <label class="radio-inline" style="width:50px">
+                                                        <input type="radio" value="<%= status['id'] %>"
+                                                            class="minimal" name="show_content"
+                                                            <%= (bnContent?.show_content == status['id']) ? 'checked' : '' %> />
+                                                        <%= status['name'] %>
+                                                    </label>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label for="show_in_scroll">Show In Scroll?</label>
+                                        <div class="well well-sm">
+                                            <div class="radio" style="display:flex">
+                                                <% for (const status of yesNo) { %>
+                                                    <label class="radio-inline" style="width:50px">
+                                                        <input type="radio" value="<%= status['id'] %>"
+                                                            class="minimal" name="show_in_scroll"
+                                                            <%= (bnContent?.show_in_scroll == status['id']) ? 'checked' : '' %> />
+                                                        <%= status['name'] %>
+                                                    </label>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label for="show_in_latest">Show In Latest</label>
+                                        <div class="well well-sm">
+                                            <div class="radio" style="display:flex">
+                                                <% for (const status of yesNo) { %>
+                                                    <label class="radio-inline" style="width:50px">
+                                                        <input type="radio" value="<%= status['id'] %>"
+                                                            class="minimal" name="show_in_latest"
+                                                            <%= (bnContent?.show_in_latest == status['id']) ? 'checked' : '' %> />
+                                                        <%= status['name'] %>
+                                                    </label>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label for="show_in_mobile">Show In Mobile</label>
+                                        <div class="well well-sm">
+                                            <div class="radio" style="display:flex">
+                                                <% for (const status of yesNo) { %>
+                                                    <label class="radio-inline" style="width:50px">
+                                                        <input type="radio" value="<%= status['id'] %>"
+                                                            class="minimal" name="show_in_mobile"
+                                                            <%= (bnContent?.show_in_mobile == status['id']) ? 'checked' : '' %> />
+                                                        <%= status['name'] %>
+                                                    </label>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="box-footer">
+                                <div class="row">
+                                    <div class="col-sm-6 text-left">
+                                        <a href="<%= '/dashboard/bn-content' %>" class="btn btn-primary btn-lg">Back</a>
+                                    </div>
+                                    <div class="col-sm-6 text-right">
+                                        <form action="<%= '/dashboard/bn-content/' + bnContent?.id + '/cancel' %>" method="POST" style="display:inline">
+                                            <input type="hidden" name="_token" value="<%= csrf %>">
+                                            <button type="submit" class="btn btn-warning btn-lg">Cancel Editing</button>
+                                        </form>
+                                        <button type="submit" class="btn btn-success btn-lg">Update</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>

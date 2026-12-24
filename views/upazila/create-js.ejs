@@ -1,0 +1,25 @@
+<script src="<%= asset('adminAssets/plugins/ckeditor/ckeditor.js') %>"></script>
+
+    
+    <script type="text/javascript">
+        $(function() {
+            $('.ckEditor').each(function(){
+                CKEDITOR.replace( $(this).attr('id') );
+            });
+        });
+
+        function filterDistricts() {
+            var divisionId = document.getElementById('division').value;
+            var options = document.querySelectorAll('#district_id option[data-division-id]');
+
+            options.forEach(function(option) {
+                var matches = !divisionId || option.getAttribute('data-division-id') === divisionId;
+                option.hidden = !matches;
+                if (!matches && option.selected) {
+                    option.selected = false;
+                }
+            });
+
+            document.getElementById('district_id').value = '';
+        }
+    </script>

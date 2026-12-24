@@ -1,0 +1,10 @@
+<script src="<%= asset('adminAssets/plugins/ckeditor/ckeditor.js') %>"></script>
+
+    
+    <script type="text/javascript">
+        $(function() {
+            $('.ckEditor').each(function(){
+                CKEDITOR.replace( $(this).attr('id') );
+            });
+        });
+    </script>

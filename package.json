@@ -1,0 +1,39 @@
+{
+  "name": "dailyadinnode",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsx watch src/server.ts"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "luxon": "^3.7.2",
+    "multer": "^2.5.0",
+    "mysql2": "^3.27.0",
+    "sanitize-html": "^2.19.0",
+    "session-file-store": "^1.5.0",
+    "sharp": "^0.35.6",
+    "validator": "^13.15.35"
+  },
+  "devDependencies": {
+    "@types/ejs": "^3.1.5",
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
+    "@types/luxon": "^3.7.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.12",
+    "@types/sanitize-html": "^2.16.2",
+    "@types/session-file-store": "^1.2.6",
+    "@types/validator": "^13.15.11",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

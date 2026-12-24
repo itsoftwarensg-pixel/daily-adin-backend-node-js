@@ -1,0 +1,46 @@
+<aside class="main-sidebar">
+    <section class="sidebar">
+        <!-- Sidebar user panel (optional) -->
+        <div class="user-panel" style="min-height:64px">
+            <div class="pull-left image">
+                <% if (user.photo) { %>
+                    <img src="/uploads/<%= user.photo %>" class="img-circle"
+                        alt="<%= user.name %>" style="height: 45px; width: 45px;">
+                <% } else { %>
+                    <img src="/adminAssets/no_image.png" class="img-circle" alt="No Image">
+                <% } %>
+            </div>
+            <div class="pull-left info">
+                <p><%= user.name %></p>
+                <a href="/dashboard"><i class="fa fa-dashboard text-green"></i><span>Back to
+                        Dashboard</span></a>
+            </div>
+        </div>
+        <!-- Sidebar Menu -->
+        <ul class="sidebar-menu">
+            <% for (const section of menu.filter(visible)) { %>
+                <li class="header text-uppercase"><strong><%= section.header %></strong></li>
+                <% for (const group of section.groups.filter(visible)) {
+                    const items = group.items.filter(visible)
+                    const open = items.some(active)
+                %>
+                    <li class="treeview <%= open ? 'active menu-open' : '' %>">
+                        <a href="javascript:">
+                            <i class="fa <%= group.icon %>"></i> <span><%= group.title %></span>
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </a>
+                        <ul class="treeview-menu" style="<%= open ? 'display:block;' : '' %>">
+                            <% for (const item of items) { %>
+                                <li class="<%= active(item) ? 'active' : '' %>">
+                                    <a href="<%= item.url %>">
+                                        <i class="fa fa-dot-circle-o"></i> <span><%= item.title %></span>
+                                    </a>
+                                </li>
+                            <% } %>
+                        </ul>
+                    </li>
+                <% } %>
+            <% } %>
+        </ul>
+    </section>
+</aside>

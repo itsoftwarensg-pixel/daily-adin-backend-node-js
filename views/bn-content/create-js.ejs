@@ -1,0 +1,156 @@
+<script src="<%= asset('adminAssets/plugins/token-input/jquery.tokeninput.js') %>"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            // Use url to serach. Ex: https://myurl/tag-serach
+            $("#tags").tokenInput(
+                '<%= '/dashboard/tag/search' %>', //
+                {
+                    minChars: 3,
+                    preventDuplicates: true,
+                }
+            );
+        });
+    </script>
+
+    
+    <script>
+        $(document).ready(function() {
+            $('.select2').select2();
+        });
+    </script>
+
+    
+    <script src="<%= asset('adminAssets/plugins/ckeditor/ckeditor.js') %>"></script>
+    <script type="text/javascript">
+        $(function() {
+            $('.ckEditor').each(function() {
+                CKEDITOR.replace($(this).attr('id'), {
+                    height: '500px',
+                    filebrowserUploadUrl: "<%= '/dashboard/bn-content/cke-upload?_token=' + csrf %>",
+                    filebrowserUploadMethod: 'form'
+                });
+            });
+        });
+    </script>
+
+    
+    <script>
+        function getSubCatListBN(categorySelect) {
+            console.log('categorySelect', categorySelect);
+            var categoryId = categorySelect.value;
+            var url = "<%= '/dashboard/get-subcategories' %>";
+
+            $.get(url, {
+                category_id: categoryId,
+            }, function(subCategories) {
+                var options = '<option value="1">NONE</option>';
+
+                if (subCategories.length > 0) {
+                    subCategories.forEach(function(sub) {
+                        options += `<option value="${sub.id}">${sub.name}</option>`;
+                    });
+                }
+
+                $("#subCategory").html(options);
+            }, 'json');
+        }
+    </script>
+
+    
+    <script>
+        // Initialize Select2
+        $(document).ready(function() {
+            // Run function on page load to disable primary in secondary
+            updateSecondaryCategory();
+
+            // Run when primary or secondary category changes
+            $('#primaryCategory, #secondaryCategory').on('change', function() {
+                toggleDatepicker();
+                updateSecondaryCategory();
+            });
+        });
+
+        function updateSecondaryCategory() {
+            let primaryCategory = $('#primaryCategory').val();
+            let secondaryCategory = $('#secondaryCategory');
+
+            // Get current selected values in secondary category
+            let selectedValues = secondaryCategory.val() || [];
+
+            // Remove primary category from secondary category if it exists
+            if (selectedValues.includes(primaryCategory)) {
+                selectedValues = selectedValues.filter(value => value !== primaryCategory);
+                secondaryCategory.val(selectedValues).trigger('change'); // Update Select2 UI
+            }
+
+            // Enable all options first
+            secondaryCategory.find('option').prop('disabled', false);
+
+            // Disable the newly selected primary category in secondary category
+            secondaryCategory.find(`option[value="${primaryCategory}"]`).prop('disabled', true);
+        }
+    </script>
+
+    
+    <script>
+        function toggleDatepicker() {
+            const categoryVal = $("#primaryCategory").val();
+            const $wrapper = $("#datepickerWrapper");
+            const $ePaperInput = $("#e_paper_date");
+
+            console.log('toggleDatepicker', categoryVal);
+
+            if (categoryVal === "51") {
+                $wrapper.show();
+                // $ePaperInput.prop("required", true); // Add required
+            } else {
+                $wrapper.hide();
+                // $ePaperInput.prop("required", false); // Remove required
+            }
+        }
+    </script>
+
+    
+    <script>
+        function getUpazliaListByDistrict(districtSelect) {
+            console.log('districtSelect', districtSelect);
+            var districtId = districtSelect.value;
+            var url = "<%= '/dashboard/get-upazilas' %>";
+
+            $.get(url, {
+                district_id: districtId,
+            }, function(upazilas) {
+                var options = '<option value="1">NONE</option>';
+
+                if (upazilas.length > 0) {
+                    upazilas.forEach(function(upazila) {
+                        options += `<option value="${upazila.id}">${upazila.name_bn}</option>`;
+                    });
+                }
+
+                $("#upazila").html(options);
+            }, 'json');
+        }
+    </script>
+
+    
+    <script>
+        $(document).ready(function() {
+            let CustomUrlBox = document.getElementById("CustomUrlBox");
+            $("input[name='is_custom_url']").change(function() {
+                var radioValue = $("input[name='is_custom_url']:checked").val();
+                if (radioValue == 1) {
+                    CustomUrlBox.style.display = 'block'
+                } else {
+                    CustomUrlBox.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // Run on page load
+        $(document).ready(function() {
+            toggleDatepicker();
+        });
+    </script>

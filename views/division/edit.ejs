@@ -1,0 +1,104 @@
+<!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Division
+            <small>Edit </small>
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="<%= '/dashboard/division' %>"><i class="fa fa-dashboard fa-fw"></i>All Division</a></li>
+            <li class="active">Edit Division</li>
+        </ol>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-md-8 col-md-offset-2">
+                <div class="box box-primary">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Edit Division</h3>
+                    </div>
+
+                    <form role="form" action="<%= '/dashboard/division/' + division?.id + '' %>" method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="_token" value="<%= csrf %>">
+                        <input type="hidden" name="_method" value="PUT">
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="meta_title">Name (English)</label>
+                                        <input type="text" class="form-control" disabled value="<%= division?.name %>">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="meta_title">Name (Bangla)</label>
+                                        <input type="text" class="form-control" disabled value="<%= division?.name_bn %>">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label for="meta_title">Alias/Slug</label>
+                                        <input type="text" class="form-control" disabled value="<%= division?.alias %>">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="meta_title">Meta Title</label>
+                                <input type="text" class="form-control" id="meta_title" name="meta_title" placeholder="Meta title" value="<%= division?.meta_title %>">
+                                <% if (errors['meta_title']) { %><span style="color: red;"><%= errors['meta_title'] %></span><% } %>
+                            </div>
+                            <div class="form-group">
+                                <label for="meta_keywords">Meta Keywords</label>
+                                <input type="text" class="form-control" id="meta_keywords" name="meta_keywords" placeholder="Meta keywords" value="<%= division?.meta_keywords %>">
+                                <% if (errors['meta_keywords']) { %><span style="color: red;"><%= errors['meta_keywords'] %></span><% } %>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="meta_description">Meta Description</label>
+                                <% if (errors['meta_description']) { %><span style="color: red;"><%= errors['meta_description'] %></span><% } %>
+                                <textarea class="form-control" id="meta_description" name="meta_description" placeholder="Meta Description" style="resize: vertical; min-height: 100px;"><%= division?.meta_description %></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">Category Description</label>
+                                <% if (errors['description']) { %><span style="color: red;"><%= errors['description'] %></span><% } %>
+                                <textarea class="form-control ckEditor" id="description" name="description" placeholder="Category Description Here" style="resize: vertical; min-height: 100px;"><%= division?.description %></textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="photo">Featured Image</label>
+                                        <input type="file" id="photo" name="photo" onchange="getPreview('photo','photoPreview', 'none')">
+                                        <p class="help-block text-yellow">Dimension: <span class="text-red">1280x720px</span>, Max <span class="text-red">300KB</span></p>
+                                        <% if (errors['photo']) { %><span style="color: red;"><%= errors['photo'] %></span><% } %>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group text-right">
+                                        <label for="photoPreview">Preview Image : &nbsp;</label>
+                                        <img src="<%= division?.photo ? asset('uploads/' +  division?.photo) : asset('adminAssets/no_image.png') %>" class="img-responsive img-thumbnail" id="photoPreview" alt="Preview" title="Image" style="height: 100px;" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-center">
+                                    <div class="box-footer">
+                                        <a href="<%= '/dashboard/division' %>" class=" btn btn-primary pull-left">Back</a>
+                                        <span class="text-info text-center"></span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 pull-right">
+                                    <div class="box-footer">
+                                        <button type="submit" class="btn btn-success btn-block">Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>

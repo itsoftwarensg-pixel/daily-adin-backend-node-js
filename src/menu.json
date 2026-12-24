@@ -1,0 +1,286 @@
+[
+  {
+    "header": "Content Area",
+    "groups": [
+      {
+        "title": "Bangla",
+        "icon": "fa-file-text-o",
+        "items": [
+          {
+            "title": "Add Content",
+            "url": "/dashboard/bn-content/create"
+          },
+          {
+            "title": "All Content",
+            "url": "/dashboard/bn-content"
+          }
+        ]
+      },
+      {
+        "title": "Scroll News",
+        "icon": "fa-bullhorn",
+        "items": [
+          {
+            "title": "Add New Scroll Item",
+            "url": "/dashboard/bn-scroll/create"
+          },
+          {
+            "title": "All Scroll Items",
+            "url": "/dashboard/bn-scroll"
+          }
+        ]
+      },
+      {
+        "title": "Tag",
+        "icon": "fa-tag",
+        "items": [
+          {
+            "title": "Add Tag",
+            "url": "/dashboard/tag/create"
+          },
+          {
+            "title": "All Tags",
+            "url": "/dashboard/tag"
+          }
+        ],
+        "roles": [
+          1,
+          6
+        ]
+      },
+      {
+        "title": "Manage Positions",
+        "icon": "fa-arrows",
+        "items": [
+          {
+            "title": "Manage Lead News",
+            "url": "/dashboard/manage-position/lead"
+          },
+          {
+            "title": "Manage Special News",
+            "url": "/dashboard/manage-position/special"
+          },
+          {
+            "title": "Manage Category Positions",
+            "url": "/dashboard/manage-position/category-combined"
+          },
+          {
+            "title": "Manage Scroll position",
+            "url": "/dashboard/manage-position/scroll"
+          },
+          {
+            "title": "Manage Trending Tags",
+            "url": "/dashboard/manage-position/trending-tag"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "header": "Election Area",
+    "groups": [
+      {
+        "title": "Election",
+        "icon": "fa-check-square-o",
+        "items": [
+          {
+            "title": "National Election 2026",
+            "url": "/dashboard/national-election-2026"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "header": "Media",
+    "groups": [
+      {
+        "title": "Media File",
+        "icon": "fa-file-o",
+        "items": [
+          {
+            "title": "Add Media File",
+            "url": "/dashboard/media-file/create"
+          },
+          {
+            "title": "All Media File",
+            "url": "/dashboard/media-file"
+          }
+        ]
+      },
+      {
+        "title": "Photo",
+        "icon": "fa-file-image-o",
+        "items": [
+          {
+            "title": "Add Photo Album",
+            "url": "/dashboard/photo-album/create"
+          },
+          {
+            "title": "All Photo Albums",
+            "url": "/dashboard/photo-album"
+          },
+          {
+            "title": "Add Photo Category",
+            "url": "/dashboard/photo-category/create"
+          },
+          {
+            "title": "All Photo Categories",
+            "url": "/dashboard/photo-category"
+          }
+        ]
+      },
+      {
+        "title": "Video",
+        "icon": "fa-video-camera",
+        "items": [
+          {
+            "title": "Add Video",
+            "url": "/dashboard/video/create"
+          },
+          {
+            "title": "All Videos",
+            "url": "/dashboard/video"
+          },
+          {
+            "title": "Top Video",
+            "url": "/dashboard/home-video-section"
+          },
+          {
+            "title": "Star Program",
+            "url": "/dashboard/star-program"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "header": "Configuration Area",
+    "groups": [
+      {
+        "title": "Configuration",
+        "icon": "fa-cogs",
+        "items": [
+          {
+            "title": "Add Category",
+            "url": "/dashboard/category/create",
+            "roles": [
+              1
+            ]
+          },
+          {
+            "title": "All Categories",
+            "url": "/dashboard/category",
+            "roles": [
+              1
+            ]
+          },
+          {
+            "title": "Add Sub Category",
+            "url": "/dashboard/sub-category/create",
+            "roles": [
+              1
+            ]
+          },
+          {
+            "title": "All Sub Categories",
+            "url": "/dashboard/sub-category",
+            "roles": [
+              1
+            ]
+          },
+          {
+            "title": "Add Special Category",
+            "url": "/dashboard/special-category/create",
+            "roles": [
+              1
+            ]
+          },
+          {
+            "title": "All Special Categories",
+            "url": "/dashboard/special-category",
+            "roles": [
+              1
+            ]
+          },
+          {
+            "title": "Menu Management",
+            "url": "/dashboard/menu",
+            "roles": [
+              1
+            ]
+          },
+          {
+            "title": "Manage Team",
+            "url": "/dashboard/team",
+            "roles": [
+              1
+            ]
+          },
+          {
+            "title": "All Divisions",
+            "url": "/dashboard/division"
+          },
+          {
+            "title": "All Districts",
+            "url": "/dashboard/district"
+          },
+          {
+            "title": "All Upazilas",
+            "url": "/dashboard/upazila"
+          }
+        ]
+      },
+      {
+        "title": "Writer",
+        "icon": "fa-pencil",
+        "items": [
+          {
+            "title": "Add Writer",
+            "url": "/dashboard/writer/create"
+          },
+          {
+            "title": "All Writers",
+            "url": "/dashboard/writer"
+          }
+        ],
+        "roles": [
+          1,
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "header": "Admin Area",
+    "groups": [
+      {
+        "title": "User Management",
+        "icon": "fa-users",
+        "items": [
+          {
+            "title": "Add User",
+            "url": "/dashboard/user/create"
+          },
+          {
+            "title": "All Users",
+            "url": "/dashboard/user"
+          }
+        ]
+      },
+      {
+        "title": "Reports",
+        "icon": "fa-bar-chart",
+        "items": [
+          {
+            "title": "User Reports",
+            "url": "/dashboard/report"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      1
+    ]
+  }
+]

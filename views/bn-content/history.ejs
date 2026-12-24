@@ -1,0 +1,124 @@
+<section class="content-header">
+        <h1>
+            Content History
+            <small>Content ID: <span class="text-primary">#<%= bnContent?.id %></span></small>
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="<%= '/dashboard' %>"><i class="fa fa-dashboard"></i> Dashboard</a></li>
+            <li><a href="<%= '/dashboard/bn-content' %>"><i class="fa fa-list"></i> Content List</a></li>
+            <li class="active">History</li>
+        </ol>
+    </section>
+
+    <section class="content">
+        <div class="box history-card">
+            <div class="box-header with-border">
+                <h3 class="box-title">
+                    <i class="fa fa-file-text-o text-muted shadow-sm" style="margin-right: 8px;"></i>
+                    <%= bnContent?.heading %>
+                </h3>
+            </div>
+            <div class="box-body" style="background-color: #fbfbfb; padding: 25px;">
+                <ul class="timeline">
+                    <% for (const history of bnContent?.histories) { %>
+                        <li class="time-label">
+                            <span class="bg-blue shadow-sm">
+                                <i class="fa fa-calendar-o"></i>
+                                <%= bangla(history?.created_at) %>
+                            </span>
+                        </li>
+                        <li>
+                            <% let iconClass = 'fa-info bg-gray';
+                                let badgeClass = 'bg-gray';
+                                if (history.action == 'create') {
+                                    iconClass = 'fa-plus bg-blue';
+                                    badgeClass = 'bg-create';
+                                } else if (history.action == 'update') {
+                                    iconClass = 'fa-pencil bg-yellow';
+                                    badgeClass = 'bg-update';
+                                } else if (history.action == 'delete') {
+                                    iconClass = 'fa-trash bg-red';
+                                    badgeClass = 'bg-delete';
+                                } else if (history.action == 'restore') {
+                                    iconClass = 'fa-refresh bg-green';
+                                    badgeClass = 'bg-restore';
+                                } %>
+
+                            <i class="fa <%= iconClass %>"></i>
+                            <div class="timeline-item">
+                                <h3 class="timeline-header">
+                                    <strong class="text-blue"><%= history?.user?.name ?? 'System' %></strong>
+                                    <span class="action-badge <%= badgeClass %>"><%= history?.action %></span>
+                                    
+                                </h3>
+
+                                <% if (history?.changes && Object.keys(history?.changes).length > 0) { %>
+                                    <div class="timeline-body">
+                                        <table class="table table-bordered table-hover change-table">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 15%">Field Name</th>
+                                                    <th style="width: 42.5%">Previous State</th>
+                                                    <th style="width: 42.5%">Updated State</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <% for (const [field, change] of Object.entries(history?.changes)) { %>
+                                                    
+                                                    <tr>
+                                                        <td class="field-name"><i class="fa fa-tag text-muted"></i>
+                                                            <%= field.replaceAll("_", " ").replace(/\b\w/g, c => c.toUpperCase()) %></td>
+                                                        <td class="old-val">
+                                                            <%= resolveValue(field, change['old']) %>
+                                                        </td>
+                                                        <td class="new-val">
+                                                            <%= resolveValue(field, change['new']) %>
+                                                        </td>
+                                                    </tr>
+                                                <% } %>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </li>
+                    <% } %>
+
+                    <% if (!hasCreateAction) { %>
+                        <li class="time-label">
+                            <span class="bg-purple shadow-sm">
+                                <i class="fa fa-calendar-check-o"></i>
+                                <%= bangla(bnContent?.created_at) %>
+                            </span>
+                        </li>
+                        <li>
+                            <i class="fa fa-plus bg-purple"></i>
+                            <div class="timeline-item">
+                                <h3 class="timeline-header">
+                                    <strong
+                                        class="text-blue"><%= bnContent?.creator?.name ?? (bnContent?.created_by ?? 'N/A') %></strong>
+                                    <span class="action-badge bg-create">Initial Creation</span>
+                                    <span class="text-muted small pull-right">
+                                        <i class="fa fa-history"></i> Legacy Row
+                                    </span>
+                                </h3>
+                                <div class="timeline-body text-center text-muted">
+                                    <p style="margin: 0; font-style: italic;">This content was created before history
+                                        tracking was fully active.</p>
+                                </div>
+                            </div>
+                        </li>
+                    <% } %>
+
+                    <li>
+                        <i class="fa fa-clock-o bg-gray"></i>
+                    </li>
+                </ul>
+            </div>
+            <div class="box-footer" style="padding: 15px 25px; background-color: #fff; border-top: 1px solid #f4f4f4;">
+                <a href="<%= '/dashboard/bn-content' %>" class="btn btn-default btn-sm shadow-sm">
+                    <i class="fa fa-arrow-left"></i> Back to Content List
+                </a>
+            </div>
+        </div>
+    </section>

@@ -1,0 +1,38 @@
+
+    <!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Dashboard
+            <small>Control panel</small>
+        </h1>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            
+            <%- include("card", { color: "bg-orange", title: "Content", value: "Add New", link: "/dashboard/bn-content/create", icon: "fa fa-plus" }) %>
+
+            <%- include("card", { color: "bg-blue", title: "Content", value: "View All", link: "/dashboard/bn-content", icon: "fa fa-align-right" }) %>
+
+            <%- include("card", { color: "bg-aqua", title: "Total Number of Content", value: counts.totalContentCount, link: "/dashboard/bn-content", icon: "fa fa-align-center" }) %>
+
+            <%- include("card", { color: "bg-green", title: "Content Upload Today", value: counts.totalUploadTodayCount, link: "", icon: "ion ion-stats-bars" }) %>
+
+            <%- include("card", { color: "bg-red", title: "Total Category", value: counts.totalCategoryCount, link: "/dashboard/category", icon: "fa fa-paw" }) %>
+
+            <%- include("card", { color: "bg-green", title: "Total Sub Category", value: counts.totalSubCategoryCount, link: "/dashboard/sub-category", icon: "fa fa-align-left" }) %>
+
+            <%- include("card", { color: "bg-orange", title: "Total Special Category", value: counts.totalSpecialCategoryCount, link: "/dashboard/special-category", icon: "fa fa-arrows-alt" }) %>
+
+            <%- include("card", { color: "bg-blue", title: "Total Tag", value: counts.totalTagCount, link: "", icon: "fa fa-tag" }) %>
+
+            <%- include("card", { color: "bg-green", title: "Total Photo Album", value: counts.totalPhotoAlbumCount, link: "/dashboard/photo-album", icon: "fa fa-image" }) %>
+
+            <%- include("card", { color: "bg-red", title: "Total Videos", value: counts.totalVideoCount, link: "/dashboard/video", icon: "fa fa-film" }) %>
+
+            <%- include("card", { color: "bg-blue", title: "Top Hit Contents", value: "Life Time", link: "/dashboard/bn-content/total-hits", icon: "fa fa-wifi" }) %>
+
+            <%- include("card", { color: "bg-orange", title: "Top Hit Contents", value: "Last 7 days", link: "/dashboard/bn-content/total-hits?days=7", icon: "fa fa-fighter-jet" }) %>
+        </div>
+    </section>

@@ -1,0 +1,105 @@
+<!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Menu
+            <small>Menu Management</small>
+        </h1>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="box box-primary">
+                    <form role="form" action="<%= '/dashboard/menu-save' %>" method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="_token" value="<%= csrf %>">
+
+                        <div class="box-header with-border">
+                            <h3 class="box-title">Navbar menu management <small>Don't use any single quotation. Use double quotation</small></h3>
+                            <div class="box-tools">
+                            </div>
+                            <div class="box-tools margin-r-5">
+                                <button
+                                    type="submit"
+                                    class="btn btn-success margin-r-5"
+                                    id="showJson"
+                                >
+                                    Save Changes
+                                </button>
+
+                                <button type="button" class="btn btn-default" data-toggle="modal" data-target="#modal-default">
+                                    All Category & Sub Category
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="box-body">
+                            <div class="form-group">
+                                <% if (errors['menuItems']) { %><span style="color: red;"><%= errors['menuItems'] %></span><% } %>
+                                <textarea
+                                    class="form-control"
+                                    id="menuItems"
+                                    name="menuItems"
+                                    style="resize: vertical; height: 80vh;"
+                                ><%= savedMenu?.menuItems ?? '' %></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                
+                <div class="modal fade" id="modal-default">
+                    <div class="modal-dialog container" style="width: 1200px!important;height:90vh!important;">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span></button>
+                                <h4 class="modal-title">All Category and Sub Category List</h4>
+                            </div>
+                            <div class="modal-body" style="height:90vh!important;overflow-y: scroll;">
+                                <div class="box">
+                                    <% if (Object.keys(categories).length > 0) { %>
+                                        <table class="table table-condensed table-hover">
+                                            <tbody>
+                                            <tr>
+                                                <th>Category</th>
+                                                <th>Sub Category</th>
+                                            </tr>
+                                            <% for (const [key, category] of categories.entries()) { %>
+                                                <tr>
+                                                    <td style="width: 20%;">
+                                                        <div style="display: flex; gap:10px">
+                                                            <span style="width:100px;margin-right:10px;display: inline-block"><%= category?.name %></span>
+                                                            <span style="width:200px;margin-right:10px;display: inline-block"><%= category?.alias %></span>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <ul>
+                                                            <% for (const [key, subCategory] of category?.subcategories.entries()) { %>
+                                                                <li>
+                                                                    <div style="display: flex; gap:10px">
+                                                                        <span style="width:100px;margin-right:10px;display: inline-block"><%= subCategory?.name %></span>
+                                                                        <span style="width:300px;margin-right:10px;display: inline-block"><%= category?.alias + '/' + subCategory?.alias %></span>
+                                                                    </div>
+                                                                </li>
+                                                            <% } %>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            <% } %>
+                                            </tbody>
+                                        </table>
+                                    <% } %>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- /.modal-content -->
+                    </div>
+                    <!-- /.modal-dialog -->
+                </div>
+                <!-- /.modal -->
+
+            </div>
+        </div>
+    </section>

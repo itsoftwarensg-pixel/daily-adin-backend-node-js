@@ -2,6 +2,7 @@ import { Router, RequestHandler } from "express";
 import bcrypt from "bcryptjs";
 import isEmail from "validator/lib/isEmail";
 import path from "node:path";
+import { required } from "./database";
 import {
   fields,
   imageErrors,
@@ -20,7 +21,7 @@ import {
 export const management = Router();
 // The editorial tag lookup is available to all authenticated editors.
 management.get("/tag/search", (_req, _res, next) => next("router"));
-export const protectedEmails = (process.env.PROTECTED_EMAILS ?? "")
+export const protectedEmails = required("PROTECTED_EMAILS")
   .toLowerCase()
   .split(",")
   .map((email) => email.trim());

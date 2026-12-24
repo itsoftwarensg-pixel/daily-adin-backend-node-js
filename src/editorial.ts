@@ -114,7 +114,11 @@ export function render(
       ),
     ),
     oldContents: Object.values(oldInput.contents ?? {}),
-    safeDescription: (html: string | null) => sanitizeHtml(html ?? ""),
+    safeDescription: (html: string | null) =>
+      sanitizeHtml(html ?? "", {
+        allowedAttributes: { ...sanitizeHtml.defaults.allowedAttributes, "*": ["style"] },
+        allowedStyles: { "*": { "text-align": [/^(left|right|center|justify)$/] } },
+      }),
     defaultImg: "/adminAssets/no_image.png",
     videoCategories: { 1: "নিউজ", 2: "বিশ্ব", 3: "বিনোদন" },
     notice: (key: string) => res.locals.flash[key],

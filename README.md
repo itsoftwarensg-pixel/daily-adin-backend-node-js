@@ -1,6 +1,6 @@
 ﻿# Daily Adin admin
 
-## Local run through Phase 3
+## Local run through Phase 4
 
 Use Node.js 24 and start the existing MariaDB instance on 127.0.0.1:3306. The local .env is already configured. On a new machine copy .env.example to .env, set database credentials and generate a unique SESSION_SECRET with at least 32 random bytes. Keep the .env private.
 
@@ -44,4 +44,21 @@ The local SQL dump lacked team_departments and team_members. The existing Larave
 - Check profile edits, photo upload and password change. Changing your own password signs you out. The admin password link uses the user edit form because the referenced Laravel password view is absent.
 - Check media links, photo categories, album captions, videos, home video and star program. The empty Laravel album deletion action leaves the album intact.
 - Check Manage Position ordering and special events, election data and Ramadan dates. The category home and inner links use the combined editor because the separate Laravel handlers are absent.
-- Compare total hits, report date filters, user details, both PDF downloads and the Excel export. Keep Laravel serving the public API until the API phase is approved and tested.
+- Compare total hits, report date filters, user details, both PDF downloads and the Excel export.
+
+## Phase 4 public API
+
+The admin and all 55 API routes share the same Node process. Check http://127.0.0.1:4100/api/v1/health and http://127.0.0.1:4100/api/v1/home?include=lead,recent,national after startup. Reading an article increments its views unless the request includes count_view=0. Both counter POST routes update the shared database.
+
+To preview with the existing Next.js app, run these commands in a separate PowerShell window from the dailyadin.com directory. The environment variable only applies in that shell.
+
+    $env:BASE_URL = 'http://127.0.0.1:4100/api/v1'
+    npm.cmd run dev -- --hostname 127.0.0.1 -p 4125
+
+Open http://127.0.0.1:4125 and check the lead headline, national section, article, photos and videos. To repeat the comparison, run the following from dailyadinnode with PHP CLI, the sibling Laravel project and both local environments configured for the same populated MariaDB database.
+
+    npm.cmd run test:api
+
+The test uses Laravel's HTTP kernel and a loopback Express listener on port 4124. It checks status and parsed JSON, including field types and array order. It uses count_view=0 for ordinary article reads and temporary copies of bn_contents and bn_total_hits for counter tests. The database account needs temporary table privileges.
+
+For production set ALLOWED_API_DOMAIN to the API hostname without a scheme or path. Keep FRONTEND_URL and CDN_URL consistent with Laravel. The reverse proxy must preserve the original Host and HTTPS scheme. Route /api/v1 and its subpaths to the Node process on the API virtual host, preserving the query string. Keep admin routes on the APP_URL host. Home responses use an in-process cache keyed by the shared Laravel revision, with 30 seconds of freshness and a 300-second maximum lifetime. Sitemap responses are cached for 120 seconds. Keep the current production upstream until the final comparison and cutover are approved.

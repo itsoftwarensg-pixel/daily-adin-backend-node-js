@@ -32,6 +32,6 @@ foreach (json_decode(stream_get_contents(STDIN),true) as $path) {
     if (!$isolated && preg_match('~^contents/\d+~',$uri) && !str_contains($uri,'count_view=0')) exit(3);
     $request=Illuminate\Http\Request::create('http://127.0.0.1:4124/api/v1/'.$uri,$post?'POST':'GET',[],[],[],['HTTP_ACCEPT'=>'application/json']);
     $response=$kernel->handle($request);
-    echo json_encode([$response->getStatusCode(),json_decode($response->getContent())],JSON_UNESCAPED_UNICODE)."\n";
+    echo json_encode([$response->getStatusCode(),json_decode($response->getContent()),$request->route()?->uri()],JSON_UNESCAPED_UNICODE)."\n";
     $kernel->terminate($request,$response);
 }

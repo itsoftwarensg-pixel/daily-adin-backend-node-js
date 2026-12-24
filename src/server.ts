@@ -34,7 +34,7 @@ const lifetime = Number(required("SESSION_LIFETIME")) * 60;
 const FileStore = fileStore(session);
 app.disable("x-powered-by");
 if (production) required("ALLOWED_API_DOMAIN");
-app.use("/api/v1",api);
+app.use("/api/v1", api);
 app.set("view engine", "ejs");
 if (production) app.set("trust proxy", "loopback");
 app.use(express.static("public"));

@@ -15,6 +15,7 @@ import { management } from "./management";
 import { team } from "./team";
 import { sections } from "./sections";
 import { reports } from "./reports";
+import { api } from "./api";
 import menu from "./menu.json";
 
 declare module "express-session" {
@@ -32,6 +33,8 @@ const host = new URL(required("APP_URL")).hostname;
 const lifetime = Number(required("SESSION_LIFETIME")) * 60;
 const FileStore = fileStore(session);
 app.disable("x-powered-by");
+if (production) required("ALLOWED_API_DOMAIN");
+app.use("/api/v1",api);
 app.set("view engine", "ejs");
 if (production) app.set("trust proxy", "loopback");
 app.use(express.static("public"));

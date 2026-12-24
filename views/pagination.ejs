@@ -1,0 +1,16 @@
+<% if (pager.last > 1) { %>
+<nav>
+        <ul class="pagination">
+            <% for (const [index,n] of [pager.page-1,...pager.numbers,pager.page+1].entries()) {
+                const label = index === 0 ? '‹' : index === pager.numbers.length+1 ? '›' : n
+                if (index > 1 && typeof label === 'number' && n > pager.numbers[index-2]+1) { %>
+                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                <% } if (n < 1 || n > pager.last || n === pager.page) { %>
+                    <li class="page-item <%= n===pager.page ? 'active' : 'disabled' %>"><span class="page-link"><%= label %></span></li>
+                <% } else { %>
+                    <li class="page-item"><a class="page-link" href="<%= pager.href(n) %>"><%= label %></a></li>
+                <% } %>
+            <% } %>
+        </ul>
+</nav>
+<% } %>

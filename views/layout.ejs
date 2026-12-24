@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="/adminAssets/dist/css/custom.css">
     
 
+    <% if (locals.styles) { %><%- include(styles) %><% } %>
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
     <!--[if lt IE 9]>
@@ -95,6 +96,7 @@
     <script src="/adminAssets/dist/js/app.min.js"></script>
     <script src="/adminAssets/dist/js/functions.js"></script>
     
+    <% if (locals.scripts) { %><%- include(scripts) %><% } %>
 </body>
 
 </html>

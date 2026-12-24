@@ -1,0 +1,38 @@
+<!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Admin
+            <small>Profile - Edit</small>
+        </h1>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-md-4 col-md-offset-4">
+
+                <!-- Profile Image -->
+                <div class="ox box-primary">
+                    <div class="box-body box-profile">
+                        <h3 class="profile-username text-center">Edit Profile Information</h3>
+                        <form action="<%= '/dashboard/edit-profile' %>" method="post">
+                            <input type="hidden" name="_token" value="<%= csrf %>">
+                            <div class="form-group has-feedback">
+                                <input type="text" class="form-control" name="name" placeholder="Enter Your name" value="<%= user?.name %>">
+                                <% if (errors['name']) { %><span style="color: red;"><%= errors['name'] %></span><% } %>
+                            </div>
+                            <div class="form-group has-feedback">
+                                <input type="text" class="form-control" name="phone" placeholder="Enter phone number" value="<%= user?.phone %>">
+                                <% if (errors['phone']) { %><span style="color: red;"><%= errors['phone'] %></span><% } %>
+                            </div>
+
+                            <div style="display: flex; justify-content: space-between; gap: 10px;align-items: center;">
+                                <a href="<%= '/dashboard/profile' %>" class="btn btn-primary btn-block"><b>Cancel</b></a>
+                                <button type="submit" class="btn btn-success btn-block" style="margin-top:0"><b>Update</b></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>

@@ -1,0 +1,76 @@
+<!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Video
+            <small>Add New </small>
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="<%= '/dashboard/video' %>"><i class="fa fa-dashboard fa-fw"></i>All Video</a></li>
+            <li class="active">Add New Video</li>
+        </ol>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-md-8 col-md-offset-2">
+                <div class="box box-primary">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Add New Video</h3>
+                    </div>
+
+                    <form role="form" action="<%= '/dashboard/video' %>" method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="_token" value="<%= csrf %>">
+                        <div class="box-body">
+                            <div class="form-group">
+                                <label for="video_category_id">Video Category</label>
+                                <select id="video_category_id" class="form-control" name="video_category_id">
+                                    <option value="">Select category</option>
+                                    <% for (const [id, name] of Object.entries(videoCategories)) { %>
+                                        <option value="<%= id %>" <%= (old('video_category_id') == id) ? 'selected' : '' %>><%= name %></option>
+                                    <% } %>
+                                </select>
+                                <% if (errors['video_category_id']) { %><span style="color: red;"><%= errors['video_category_id'] %></span><% } %>
+                            </div>
+                            <div class="form-group">
+                                <label for="title">Title</label>
+                                <input type="text" class="form-control" id="title" name="title" placeholder="Enter video title">
+                                <% if (errors['title']) { %><span style="color: red;"><%= errors['title'] %></span><% } %>
+                            </div>
+                            <div class="form-group">
+                                <label for="youtube_url">YouTube Link <small class="text-muted">(optional)</small></label>
+                                <input type="url" class="form-control" id="youtube_url" name="youtube_url" value="<%= old('youtube_url') %>" placeholder="https://www.youtube.com/watch?v=...">
+                                <% if (errors['youtube_url']) { %><span style="color: red;"><%= errors['youtube_url'] %></span><% } %>
+                            </div>
+                            <div class="form-group">
+                                <label for="embed_code">YouTube Embed Code or Video ID <small class="text-muted">(optional)</small></label>
+                                <input type="text" class="form-control" id="embed_code" name="embed_code" value="<%= old('embed_code') %>" placeholder="Paste iframe embed code or video ID">
+                                <p class="help-block">Provide either a YouTube link or an embed code/video ID.</p>
+                                <% if (errors['embed_code']) { %><span style="color: red;"><%= errors['embed_code'] %></span><% } %>
+                            </div>
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <% if (errors['description']) { %><span style="color: red;"><%= errors['description'] %></span><% } %>
+                                <textarea class="form-control ckEditor" id="description" name="description" placeholder="Question" style="resize: vertical; min-height: 100px;"></textarea>
+                            </div>
+                            
+
+                            <div class="row">
+                                <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-center">
+                                    <div class="box-footer">
+                                        <a href="<%= '/dashboard/video' %>" class=" btn btn-primary pull-left">Back</a>
+                                        <span class="text-info text-center"></span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 pull-right">
+                                    <div class="box-footer">
+                                        <button type="submit" class="btn btn-success btn-block">Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>

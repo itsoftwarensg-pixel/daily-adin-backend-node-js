@@ -17,6 +17,7 @@ export const db = mysql.createPool({
   database: required("DB_DATABASE"),
   charset: "utf8mb4",
   dateStrings: true,
+  jsonStrings: true,
 });
 
 let cache: { day: string; expires: number; counts: RowDataPacket } | undefined;
@@ -26,7 +27,8 @@ export async function dashboardCounts() {
   const day = today.toISODate()!;
   if (cache?.day === day && cache.expires > Date.now()) return cache.counts;
 
-  const [rows] = await db.execute<RowDataPacket[]>(`
+  const [rows] = await db.execute<RowDataPacket[]>(
+    `
     SELECT
       (SELECT COUNT(*) FROM bn_contents WHERE deleted_at IS NULL AND show_content=1) AS totalContentCount,
       (SELECT COUNT(*) FROM bn_contents WHERE deleted_at IS NULL AND created_at >= ? AND created_at < ?) AS totalUploadTodayCount,
@@ -36,7 +38,9 @@ export async function dashboardCounts() {
       (SELECT COUNT(*) FROM tags WHERE status=1) AS totalTagCount,
       (SELECT COUNT(*) FROM photo_albums WHERE deleted_at IS NULL AND status=1) AS totalPhotoAlbumCount,
       (SELECT COUNT(*) FROM videos WHERE deleted_at IS NULL AND status=1) AS totalVideoCount
-  `, [day, today.plus({ days: 1 }).toISODate()]);
+  `,
+    [day, today.plus({ days: 1 }).toISODate()],
+  );
   cache = { day, expires: Date.now() + 30000, counts: rows[0] };
   return cache.counts;
 }

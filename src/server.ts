@@ -11,6 +11,10 @@ import { db, required, zone, dashboardCounts } from "./database";
 import multer from "multer";
 import { catalog } from "./catalog";
 import { news } from "./news";
+import { management } from "./management";
+import { team } from "./team";
+import { sections } from "./sections";
+import { reports } from "./reports";
 import menu from "./menu.json";
 
 declare module "express-session" {
@@ -31,6 +35,10 @@ app.disable("x-powered-by");
 app.set("view engine", "ejs");
 if (production) app.set("trust proxy", "loopback");
 app.use(express.static("public"));
+app.use(
+  "/storage/team",
+  express.static(required("TEAM_ROOT"), { index: false }),
+);
 app.use(
   "/uploads",
   express.static(required("UPLOAD_ROOT"), {
@@ -89,16 +97,21 @@ app.use(
   }),
 );
 
-app.use(
-  "/dashboard",
+app.use("/dashboard", activeUser);
+
+app.use("/dashboard", (req, res, next) =>
   multer({
     limits: {
-      files: 4,
-      fileSize: 8 * 1024 * 1024,
-      fields: 100,
+      files: req.path.startsWith("/photo-album") ? 100 : 4,
+      fileSize: req.path.startsWith("/media-file")
+        ? 20 * 1024 * 1024
+        : req.path.startsWith("/photo-album")
+          ? 301 * 1024
+          : 8 * 1024 * 1024,
+      fields: 1000,
       fieldSize: 4 * 1024 * 1024,
     },
-  }).any(),
+  }).any()(req, res, next),
 );
 app.use((req, res, next) => {
   const csrf = (req.session.csrf ??= randomBytes(32).toString("hex"));
@@ -205,7 +218,7 @@ async function activeUser(req: Request, res: Response, next: NextFunction) {
   }
   const [rows] = await db.execute<RowDataPacket[]>(
     `
-    SELECT u.id, u.name, u.photo, u.status, u.role_id, u.created_at, r.name AS role
+    SELECT u.id, u.name, u.email, u.phone, u.updated_at, u.photo, u.status, u.role_id, u.created_at, r.name AS role
     FROM users u LEFT JOIN roles r ON r.id=u.role_id AND r.deleted_at IS NULL
     WHERE u.id=? AND u.deleted_at IS NULL`,
     [req.session.userId],
@@ -232,7 +245,6 @@ async function activeUser(req: Request, res: Response, next: NextFunction) {
   next();
 }
 
-app.use("/dashboard", activeUser);
 app.get("/dashboard", async (_req, res) => {
   res.render("layout", {
     title: "Daily Adin | Dashboard",
@@ -244,7 +256,8 @@ app.get("/dashboard/logout", async (req, res) => {
   await resetSession(req);
   await loginForm(req, res, { message: "You are logged out!" });
 });
-app.use("/dashboard", catalog, news);
+app.use("/dashboard/team", team);
+app.use("/dashboard", reports, management, sections, catalog, news);
 app.use((error: Error, _req: Request, res: Response, _next: NextFunction) => {
   console.error(error.message);
   if (res.headersSent) return _next(error);

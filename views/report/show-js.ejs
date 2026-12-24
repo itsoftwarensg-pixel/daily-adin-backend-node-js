@@ -1,0 +1,57 @@
+<script>
+        $(document).ready(function() {
+            let currentPage = 1;
+            let lastPage = 1;
+            const userId = <%= subject?.id %>;
+            const startDate = "<%= startDate %>";
+            const endDate = "<%= endDate %>";
+
+            // Load initial contents
+            loadContents(currentPage);
+
+            // Load more button click
+            $('#loadMoreBtn').click(function() {
+                if (currentPage < lastPage) {
+                    currentPage++;
+                    loadContents(currentPage);
+                }
+            });
+
+            function loadContents(page) {
+                $('#loadingIndicator').show();
+                $('#loadMoreBtn').hide();
+
+                $.ajax({
+                    url: "<%= '/dashboard/report/' + subject?.id + '/contents' %>",
+                    type: 'GET',
+                    data: {
+                        page: page,
+                        start_date: startDate,
+                        end_date: endDate
+                    },
+                    success: function(response) {
+                        $('#loadingIndicator').hide();
+
+                        if (page === 1) {
+                            $('#contentList').html(response);
+                        } else {
+                            $('#contentList').append(response);
+                        }
+
+                        // Check if there are more pages (simple check based on response length)
+                        // You might want to return pagination metadata from the controller
+                        if (response.trim().length > 0) {
+                            lastPage = currentPage + 1; // Assume there might be more
+                            $('#loadMoreBtn').show();
+                        } else {
+                            $('#loadMoreBtn').hide();
+                        }
+                    },
+                    error: function(xhr) {
+                        $('#loadingIndicator').hide();
+                        alert('Error loading contents. Please try again.');
+                    }
+                });
+            }
+        });
+    </script>

@@ -1,0 +1,20 @@
+<div class="row">
+  <div class="form-group col-sm-4"><label>Name</label><input class="form-control" name="name" value="<%= member?.name ?? '' %>" required></div>
+  <div class="form-group col-sm-4"><label>Role</label><input class="form-control" name="role" value="<%= member?.role ?? '' %>" required></div>
+  <div class="form-group col-sm-4"><label>Department</label><select class="form-control" name="team_department_id"><option value="">Select department (or leadership)</option><% for (const department of departments) { %><option value="<%= department?.id %>" <%= ((member?.team_department_id ?? null) == department?.id) ? 'selected' : '' %>><%= department?.title %></option><% } %></select></div>
+</div>
+<div class="row">
+  <div class="form-group col-sm-2"><label>Order</label><input class="form-control" type="number" min="0" name="sort_order" value="<%= member?.sort_order ?? 0 %>" required></div>
+  <div class="form-group col-sm-4"><label>Portrait (JPG, PNG or WebP; max 2 MB)</label><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" class="form-control"></div>
+  <div class="form-group col-sm-3"><label>Portrait CSS classes (optional)</label><input class="form-control" name="portrait_class_name" value="<%= member?.portrait_class_name ?? '' %>"></div>
+  <div class="form-group col-sm-6" style="padding-top:25px">
+    <label style="margin-right:15px"><input type="checkbox" name="is_visible" value="1" <%= (member?.is_visible ?? true) ? 'checked' : '' %>> Visible</label>
+    <label style="margin-right:15px"><input type="checkbox" name="is_leadership" value="1" <%= (member?.is_leadership ?? false) ? 'checked' : '' %>> Leadership</label>
+    <label style="margin-right:15px"><input type="checkbox" name="is_digital_lead" value="1" <%= (member?.is_digital_lead ?? false) ? 'checked' : '' %>> Digital lead</label>
+    <label style="margin-right:15px"><input type="checkbox" name="fill_portrait" value="1" <%= (member?.fill_portrait ?? false) ? 'checked' : '' %>> Fill portrait frame</label>
+    <% if (member?.photo) { %>
+<label><input type="checkbox" name="remove_photo" value="1"> Remove photo</label><% } %>
+  </div>
+</div>
+<% if (member?.photo) { %>
+<p>Current photo: <a href="<%= member.photo.startsWith("team/") ? asset("storage/"+member.photo) : webBase+member.photo %>" target="_blank" rel="noopener">View</a></p><% } %>

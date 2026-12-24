@@ -1,0 +1,240 @@
+<!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Photo Album
+            <small>Add New </small>
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="<%= '/dashboard/photo-album' %>"><i class="fa fa-dashboard fa-fw"></i>All Photo Album</a></li>
+            <li class="active">Add New Photo Album</li>
+        </ol>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-md-10 col-md-offset-1">
+                <!-- form start -->
+                <form role="form" action="<%= '/dashboard/photo-album' %>" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="_token" value="<%= csrf %>">
+                    <div class="box box-primary">
+                        <div class="box-header with-border">
+                            <h3 class="box-title">Add New Photo Album</h3>
+                        </div>
+
+                        
+                        <div class="box-body">
+                            
+                            <div class="box-body">
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        
+                                        <div class="form-group">
+                                            <label for="photo_category_id">Photo Category</label>
+                                            <select
+                                                name="photo_category_id"
+                                                id="photo_category_id"
+                                                class="form-control <% if (errors['photo_category_id']) { %><span style="color: red;"><%= errors['photo_category_id'] %></span><% } %>"
+                                            >
+                                                <option value="">Select Category</option>
+                                                <% for (const category of photoCategories) { %>
+                                                    <option value="<%= category?.id %>" <%= old('photo_category_id') == category?.id ? 'selected' : '' %>>
+                                                        <%= category?.name %>
+                                                    </option>
+                                                <% } %>
+                                            </select>
+                                            <% if (errors['photo_category_id']) { %><span style="color: red;"><%= errors['photo_category_id'] %></span><% } %>
+                                        </div>
+
+                                        
+                                        <div class="form-group">
+                                            <label for="name">Album Name</label>
+                                            <input
+                                                type="text"
+                                                class="form-control <% if (errors['name']) { %><span style="color: red;"><%= errors['name'] %></span><% } %>"
+                                                id="name"
+                                                name="name"
+                                                placeholder="Album name"
+                                                value="<%= old('name') %>"
+                                            />
+                                            <% if (errors['name']) { %><span style="color: red;"><%= errors['name'] %></span><% } %>
+                                        </div>
+
+                                        
+                                        <div class="form-group">
+                                            <label for="photographer_name">Photographer Name</label>
+                                            <input
+                                                type="text"
+                                                class="form-control <% if (errors['photographer_name']) { %><span style="color: red;"><%= errors['photographer_name'] %></span><% } %>"
+                                                id="photographer_name"
+                                                name="photographer_name"
+                                                placeholder="Photographer"
+                                                value="<%= old('photographer_name') %>"
+                                            />
+                                            <% if (errors['photographer_name']) { %><span style="color: red;"><%= errors['photographer_name'] %></span><% } %>
+                                        </div>
+
+                                        
+                                        <div class="row">
+                                            <div class="col-sm-8">
+                                                <div class="form-group">
+                                                    <label for="image">Album Main Image</label>
+                                                    <input
+                                                        type="file"
+                                                        id="image"
+                                                        name="image"
+                                                        class="<% if (errors['image']) { %><span style="color: red;"><%= errors['image'] %></span><% } %>"
+                                                        onchange="previewImage(this,'bgImg')"
+                                                    />
+                                                    
+                                                    <% if (errors['image']) { %><span style="color: red;"><%= errors['image'] %></span><% } %>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <div class="form-group text-right">
+                                                    <img
+                                                        src="<%= asset('adminAssets/no_image.png') %>"
+                                                        id="bgImg"
+                                                        alt="Default Image"
+                                                        class="img-responsive img-thumbnail"
+                                                        style="width: 100px"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6">
+                                        
+                                        <div class="form-group">
+                                            <label for="description">Description</label>
+                                            <% if (errors['description']) { %><span style="color: red;"><%= errors['description'] %></span><% } %>
+                                            <textarea class="form-control ckEditor" id="description" name="description" placeholder="Description Here" style="resize: vertical; min-height: 100px;"><%= old('description') %></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            
+                            <% if (Object.keys(errors).length) { %>
+                                <div class="box-body">
+                                    <div class="alert text-red">
+                                        <h5><strong>There were some problems with your input:</strong></h5>
+                                        <ul>
+                                            <% for (const error of Object.values(errors)) { %>
+                                                <li><%= error %></li>
+                                            <% } %>
+                                        </ul>
+                                    </div>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+                    <div class="box no-border">
+                        <div class="box-body" style="padding: 20px;">
+                            
+                            <div id="photo_container">
+                                <% if (old('contents')) { %>
+                                    <% for (const [index, content] of oldContents.entries()) { %>
+                                        <div class="well mb-2" id="content-<%= index %>">
+                                            <div class="row">
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <input type="text" name="contents[<%= index %>][caption]" class="form-control <% if (errors['contents.' + index + '.caption']) { %>is-invalid<% } %>"
+                                                               placeholder="Caption" value="<%= content['caption'] ?? '' %>">
+                                                        <% if (errors['contents.' + index + '.caption']) { %><span style="color:red"><%= errors['contents.' + index + '.caption'] %></span><% } %>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <input type="text" name="contents[<%= index %>][photographer]" class="form-control <% if (errors['contents.' + index + '.photographer']) { %>is-invalid<% } %>"
+                                                               placeholder="Photographer" value="<%= content['photographer'] ?? '' %>">
+                                                        <% if (errors['contents.' + index + '.photographer']) { %><span style="color:red"><%= errors['contents.' + index + '.photographer'] %></span><% } %>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-6">
+                                                            <div class="form-group">
+                                                                <label>Show at Home</label>
+                                                                <select name="contents[<%= index %>][show_at_home]" class="form-control <% if (errors['contents.' + index + '.show_at_home']) { %>is-invalid<% } %>">
+                                                                    <% for (const status of yesNo) { %>
+                                                                        <option value="<%= status['id'] %>"
+                                                                            <%= ((content['show_at_home']) && content['show_at_home'] == status['id']) ? 'selected' : '' %>>
+                                                                            <%= status['name'] %>
+                                                                        </option>
+                                                                    <% } %>
+                                                                </select>
+                                                                <% if (errors['contents.' + index + '.show_at_home']) { %><span style="color:red"><%= errors['contents.' + index + '.show_at_home'] %></span><% } %>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <div class="form-group">
+                                                                <label>Photo of the Day</label>
+                                                                <select name="contents[<%= index %>][photo_of_the_day]" class="form-control <% if (errors['contents.' + index + '.photo_of_the_day']) { %>is-invalid<% } %>">
+                                                                    <% for (const status of yesNo) { %>
+                                                                        <option value="<%= status['id'] %>"
+                                                                            <%= ((content['photo_of_the_day']) && content['photo_of_the_day'] == status['id']) ? 'selected' : '' %>>
+                                                                            <%= status['name'] %>
+                                                                        </option>
+                                                                    <% } %>
+                                                                </select>
+                                                                <% if (errors['contents.' + index + '.photo_of_the_day']) { %><span style="color:red"><%= errors['contents.' + index + '.photo_of_the_day'] %></span><% } %>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-sm-5">
+                                                    <div class="row">
+                                                        <div class="col-sm-8">
+                                                            <div class="form-group">
+                                                                <label>Upload Image:</label>
+                                                                <input type="file" name="contents[<%= index %>][image]"
+                                                                       id="contents_<%= index %>"
+                                                                       accept="image/*"
+                                                                       class="form-control <% if (errors['contents.' + index + '.image']) { %>is-invalid<% } %>"
+                                                                       onchange="previewImage(this, 'preview_<%= index %>')">
+                                                                <% if (errors['contents.' + index + '.image']) { %><span style="color:red"><%= errors['contents.' + index + '.image'] %></span><% } %>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4">
+                                                            <div class="form-group text-right">
+                                                                <img src="<%= content['image'] ?? asset('adminAssets/no_image.png') %>"
+                                                                     id="preview_<%= index %>"
+                                                                     class="img-responsive img-thumbnail"
+                                                                     style="width: 100px;"
+                                                                     alt="Preview">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-sm-1 text-right">
+                                                    <button type="button" class="btn btn-danger remove-btn"><i class="fa fa-trash"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <% } %>
+                                <% } %>
+                            </div>
+
+                            <div class="text-center" style="margin-bottom: 20px;">
+                                <button type="button" id="add_more_photo" class="btn btn-default">Add More Photo</button>
+                            </div>
+
+                            
+                            <div class="row">
+                                <div class="col-xs-8 text-center">
+                                    <div class="box-footer">
+                                        <a href="<%= '/dashboard/photo-album' %>" class="btn btn-primary pull-left">Back</a>
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 text-right">
+                                    <div class="box-footer">
+                                        <button type="submit" class="btn btn-success">Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div><!-- /.box -->
+        </div><!--/.col -->
+    </section>

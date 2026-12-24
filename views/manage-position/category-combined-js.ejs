@@ -1,0 +1,126 @@
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script>
+        $(function() {
+            // Autocomplete
+            $("#topContentSearch").autocomplete({
+                source: "<%= '/dashboard/manage-position/search' %>",
+                minLength: 2,
+                select: function(event, ui) {
+                    $(this).data('selected-id', ui.item.id);
+                    $(this).data('selected-label', ui.item.label);
+                }
+            });
+
+            // Add Item
+            $("#btnAddItem").click(function(e) {
+                e.preventDefault();
+                var target = $("#targetPosition").val();
+                var $input = $("#topContentSearch");
+                var $list = $("#" + target + "-list");
+
+                var contentID = $input.data('selected-id');
+                var contentLabel = $input.data('selected-label');
+
+                if (!contentID) {
+                    var val = $input.val();
+                    if (val && val.indexOf('|') !== -1) {
+                        var parts = val.split('|');
+                        contentID = parts[0].trim();
+                        contentLabel = parts[0].trim() + ' | ' + parts[1].trim();
+                    }
+                }
+
+                if (!contentID) {
+                    alert('Please choose a valid content from the suggestions.');
+                    return;
+                }
+
+                if ($list.find('li[data-id="' + contentID + '"]').length > 0) {
+                    alert('This content is already in the list.');
+                    return;
+                }
+
+                var li = '<li data-id="' + contentID + '">' +
+                    '<span class="serial"></span>' +
+                    '<span class="handle"><i class="fa fa-ellipsis-v"></i> <i class="fa fa-ellipsis-v"></i></span>' +
+                    '<span class="text">' + contentLabel + '</span>' +
+                    '<div class="tools"><i class="fa fa-trash-o remove-item" style="cursor: pointer;"></i></div>' +
+                    '</li>';
+
+                var pos = $("#addAtPosition").val();
+                if (pos !== 'last') {
+                    var idx = parseInt(pos) - 1;
+                    if ($list.find('li').eq(idx).length) {
+                        $list.find('li').eq(idx).before(li);
+                    } else {
+                        $list.append(li);
+                    }
+                } else {
+                    $list.append(li);
+                }
+
+                updateListAndIds(target);
+                updatePositionDropdown();
+            });
+
+            $('#targetPosition').on('change', function() {
+                updatePositionDropdown();
+            });
+
+            function updatePositionDropdown() {
+                var target = $("#targetPosition").val();
+                var count = $("#" + target + "-list li").length;
+                var $posSelect = $("#addAtPosition");
+                $posSelect.empty().append('<option value="last">Last</option>');
+                for (var i = 1; i <= count + 1; i++) {
+                    $posSelect.append('<option value="' + i + '">Pos ' + i + '</option>');
+                }
+                $posSelect.val('last');
+            }
+
+            // Initial call
+            updatePositionDropdown();
+
+            // Remove Item
+            $(document).on('click', '.remove-item', function() {
+                var $list = $(this).closest('ul');
+                var target = $list.attr('id').replace('-list', '');
+                $(this).closest('li').remove();
+                updateListAndIds(target);
+                updatePositionDropdown();
+            });
+
+            // Sortable
+            $(".content-list").sortable({
+                cancel: ".tools, .remove-item",
+                update: function(event, ui) {
+                    var target = $(this).attr('id').replace('-list', '');
+                    updateListAndIds(target);
+                    updatePositionDropdown();
+                }
+            });
+
+            function updateListAndIds(target) {
+                var $list = $("#" + target + "-list");
+                var ids = [];
+                $list.find('li').each(function(index) {
+                    $(this).find('.serial').text(index + 1);
+                    ids.push($(this).data('id'));
+                });
+                $list.closest('form').find('.ids_input').val(ids.join(','));
+            }
+
+            $('.positionForm').submit(function() {
+                var target = $(this).find('ul').attr('id').replace('-list', '');
+                updateListAndIds(target);
+            });
+
+            // Category Selector Change
+            $('#categorySelector').on('change', function() {
+                var val = $(this).val();
+                var currentUrl = new URL(window.location.href);
+                currentUrl.searchParams.set('category_id', val);
+                window.location.href = currentUrl.toString();
+            });
+        });
+    </script>

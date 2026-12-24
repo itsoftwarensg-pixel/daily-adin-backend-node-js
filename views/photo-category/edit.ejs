@@ -1,0 +1,80 @@
+<!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Photo
+            <small>Edit Category</small>
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="<%= '/dashboard/photo-category' %>"><i class="fa fa-dashboard fa-fw"></i>All Photo</a></li>
+            <li class="active">Edit Category</li>
+        </ol>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="box box-primary">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Edit Photo Category</h3>
+                    </div>
+
+                    <form role="form" action="<%= '/dashboard/photo-category/' + category.id + '' %>" method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="_token" value="<%= csrf %>">
+                        <input type="hidden" name="_method" value="PUT">
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="name">Name</label>
+                                        <input type="text" class="form-control" id="name" name="name" placeholder="Enter name" value="<%= category?.name %>">
+                                        <% if (errors['name']) { %><span style="color: red;"><%= errors['name'] %></span><% } %>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="slug">Slug</label>
+                                        <input type="text" class="form-control" id="slug" name="slug" placeholder="Enter category slug. e.g. category-slug" value="<%= category?.slug %>">
+                                        <% if (errors['slug']) { %><span style="color: red;"><%= errors['slug'] %></span><% } %>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <% if (errors['description']) { %><span style="color: red;"><%= errors['description'] %></span><% } %>
+                                <textarea class="form-control ckEditor" id="description" name="description" placeholder="Description" style="resize: vertical; min-height: 100px;"><%= category?.description %></textarea>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="status">Status</label>
+                                        <select id="status" class="form-control" name="status">
+                                            <% for (const status of statuses) { %>
+                                                <option value="<%= status['id'] %>" <%= (category?.status == status['id']) ? 'selected' : '' %>>
+                                                    <%= status['name'] %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['status']) { %><span style="color: red;"><%= errors['status'] %></span><% } %>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-center">
+                                    <div class="box-footer">
+                                        <a href="<%= '/dashboard/photo-category' %>" class=" btn btn-primary pull-left">Back</a>
+                                        <span class="text-info text-center"></span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 pull-right">
+                                    <div class="box-footer">
+                                        <button type="submit" class="btn btn-success btn-block">Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>

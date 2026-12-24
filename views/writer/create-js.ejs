@@ -1,0 +1,17 @@
+<script src="<%= asset('adminAssets/plugins/ckeditor/ckeditor.js') %>"></script>
+
+    
+    <script type="text/javascript">
+        $(function() {
+            $('.ckEditor').each(function(){
+                CKEDITOR.replace( $(this).attr('id') );
+            });
+        });
+    </script>
+
+    
+    <script src="<%= asset('adminAssets/dist/js/slug.js') %>"></script>
+    <script>
+        // Bind the slug auto-update
+        bindSlug('#name', '#alias');
+    </script>

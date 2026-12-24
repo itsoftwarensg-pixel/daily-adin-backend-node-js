@@ -1,3 +1,4 @@
+import sanitizeHtml from "sanitize-html";
 import { Request, Response, RequestHandler } from "express";
 import { PoolConnection, RowDataPacket, ResultSetHeader } from "mysql2/promise";
 import { DateTime } from "luxon";
@@ -107,7 +108,51 @@ export function render(
     asset: (file: string) => "/" + file,
     request: (key: string, fallback = "") => req.query[key] ?? fallback,
     old: (key: string, fallback = "") => oldInput[key] ?? fallback,
-    errors: res.locals.flash,
+    errors: Object.fromEntries(
+      Object.entries(res.locals.flash ?? {}).filter(
+        ([key]) => !["message", "success", "error"].includes(key),
+      ),
+    ),
+    oldContents: Object.values(oldInput.contents ?? {}),
+    safeDescription: (html: string | null) => sanitizeHtml(html ?? ""),
+    defaultImg: "/adminAssets/no_image.png",
+    videoCategories: { 1: "নিউজ", 2: "বিশ্ব", 3: "বিনোদন" },
+    notice: (key: string) => res.locals.flash[key],
+    mediaUrl: (file: string) =>
+      (process.env.CDN_URL || process.env.APP_URL)?.replace(/\/$/, "") +
+      "/" +
+      file,
+    positionTitle: (value: string) =>
+      value.replaceAll("_", " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+    isoDate: (date: string) => date.slice(0, 10),
+    fileIcon: (extension: string) => {
+      const ext = extension.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const [icon, color] =
+        ext === "pdf"
+          ? ["-pdf", "#e74c3c"]
+          : ["doc", "docx"].includes(ext)
+            ? ["-word", "#3498db"]
+            : ["xls", "xlsx"].includes(ext)
+              ? ["-excel", "#27ae60"]
+              : ext === "mp3"
+                ? ["-audio", "#9b59b6"]
+                : ext === "mp4"
+                  ? ["-video", "#e67e22"]
+                  : ["jpg", "jpeg", "png", "webp", "svg"].includes(ext)
+                    ? ["-image", "#f1c40f"]
+                    : ["", "#7f8c8d"];
+      return (
+        '<span class="file-badge" style="color:' +
+        color +
+        "; border: 0px solid" +
+        color +
+        '; font-size:12px; padding:2px 8px; border-radius:4px; display:inline-block; margin:2px;"><i class="fa fa-file' +
+        icon +
+        '-o"></i> ' +
+        ext +
+        "</span>"
+      );
+    },
     canPublish: [1, 2, 6].includes(Number(res.locals.user.role_id)),
     bangla,
     english: (date: string) =>
@@ -167,17 +212,22 @@ export function invalid(
   errors: Record<string, string>,
 ) {
   if (req.get("accept")?.includes("application/json")) {
-    res
-      .status(422)
-      .json({
-        message: Object.values(errors)[0],
-        errors: Object.fromEntries(
-          Object.entries(errors).map(([key, value]) => [key, [value]]),
-        ),
-      });
+    res.status(422).json({
+      message: Object.values(errors)[0],
+      errors: Object.fromEntries(
+        Object.entries(errors).map(([key, value]) => [key, [value]]),
+      ),
+    });
     return;
   }
-  const { _token, _method, ...input } = req.body;
+  const {
+    _token,
+    _method,
+    password,
+    password_confirmation,
+    current_password,
+    ...input
+  } = req.body;
   req.session.oldInput = input;
   return redirect(req, res, url, errors);
 }

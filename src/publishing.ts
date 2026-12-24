@@ -186,7 +186,7 @@ export async function syncTags(
   }
 }
 
-export async function refresh(id: number) {
+export async function refresh(id: number | null) {
   const revision = randomUUID();
   const key = (process.env.CACHE_PREFIX ?? "") + "api:home:revision";
   try {

@@ -1,0 +1,120 @@
+<!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Tag
+            <small>Edit </small>
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="<%= '/dashboard/tag' %>"><i class="fa fa-dashboard fa-fw"></i>All Tag</a></li>
+            <li class="active">Edit Tag</li>
+        </ol>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="box box-primary">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Edit Tag</h3>
+                    </div>
+
+                    <form role="form" action="<%= '/dashboard/tag/' + tag?.id + '' %>" method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="_token" value="<%= csrf %>">
+                        <input type="hidden" name="_method" value="PUT">
+                        <div class="box-body">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" class="form-control" id="name" name="name" placeholder="Enter name" value="<%= tag?.name %>">
+                                <% if (errors['name']) { %><span style="color: red;"><%= errors['name'] %></span><% } %>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
+                                    <div class="form-group">
+                                        <label for="alias">Tag Slug</label>
+                                        <input type="text" class="form-control" id="alias" name="alias" placeholder="Enter tag slug. e.g. tag-slug" value="<%= tag?.alias %>">
+                                        <% if (errors['alias']) { %><span style="color: red;"><%= errors['alias'] %></span><% } %>
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                                    <div class="form-group">
+                                        <label for="sorting">Priority</label>
+                                        <input type="text" class="form-control" id="sorting" name="sorting" placeholder="Priority" value="<%= tag?.sorting %>">
+                                        <% if (errors['sorting']) { %><span style="color: red;"><%= errors['sorting'] %></span><% } %>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="meta_title">Meta Title</label>
+                                <input type="text" class="form-control" id="meta_title" name="meta_title" placeholder="Meta title" value="<%= tag?.meta_title %>">
+                                <% if (errors['meta_title']) { %><span style="color: red;"><%= errors['meta_title'] %></span><% } %>
+                            </div>
+                            <div class="form-group">
+                                <label for="meta_keywords">Meta Keywords</label>
+                                <input type="text" class="form-control" id="meta_keywords" name="meta_keywords" placeholder="Meta keywords" value="<%= tag?.meta_keywords %>">
+                                <% if (errors['meta_keywords']) { %><span style="color: red;"><%= errors['meta_keywords'] %></span><% } %>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="meta_description">Meta Description</label>
+                                <% if (errors['meta_description']) { %><span style="color: red;"><%= errors['meta_description'] %></span><% } %>
+                                <textarea class="form-control" id="meta_description" name="meta_description" placeholder="Meta Description" style="resize: vertical; min-height: 100px;"><%= tag?.meta_description %></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">Tag Description</label>
+                                <% if (errors['description']) { %><span style="color: red;"><%= errors['description'] %></span><% } %>
+                                <textarea class="form-control ckEditor" id="description" name="description" placeholder="Tag Description Here" style="resize: vertical; min-height: 100px;"><%= tag?.description %></textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="image">Photo</label>
+                                        <input type="file" id="image" name="image" onchange="getPreview('image','photoPreview', 'none')">
+                                        <p class="help-block text-yellow">Dimension: <span class="text-red">1280x720px</span>, Max <span class="text-red">300KB</span></p>
+                                        <% if (errors['image']) { %><span style="color: red;"><%= errors['image'] %></span><% } %>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group text-right">
+                                        <label for="photoPreview">Preview Image : &nbsp;</label>
+                                        <img src="<%= tag?.image ? asset('uploads/' +  tag?.image) : asset('adminAssets/no_image.png') %>" class="img-responsive img-thumbnail" id="photoPreview" alt="Preview" title="Image" style="height: 100px;" />
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="status">Status</label>
+                                        <select id="status" class="form-control" name="status">
+                                            <% for (const status of statuses) { %>
+                                                <option value="<%= status['id'] %>" <%= (tag?.status == status['id']) ? 'selected' : '' %>>
+                                                    <%= status['name'] %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['status']) { %><span style="color: red;"><%= errors['status'] %></span><% } %>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 text-center">
+                                    <div class="box-footer">
+                                        <a href="<%= '/dashboard/tag' %>" class=" btn btn-primary pull-left">Back</a>
+                                        <span class="text-info text-center"></span>
+                                    </div>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 pull-right">
+                                    <div class="box-footer">
+                                        <button type="submit" class="btn btn-success btn-block">Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>

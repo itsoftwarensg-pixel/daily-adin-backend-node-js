@@ -1,0 +1,42 @@
+<!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Media File
+            <small>Add New </small>
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="<%= '/dashboard/media-file' %>"><i class="fa fa-dashboard fa-fw"></i>All Media File</a></li>
+            <li class="active">Add New File</li>
+        </ol>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="box box-primary">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Add Media File</h3>
+                    </div>
+
+                    <div class="media-file">
+                        <form action="<%= '/dashboard/media-file' %>" method="POST" enctype="multipart/form-data">
+                            <input type="hidden" name="_token" value="<%= csrf %>">
+                            <div class="upload-container" id="uploadContainer">
+                                <i class="fa fa-cloud-upload fa-5x"></i>
+                                <p>Drag & Drop file here or <span class="text-aqua">click</span> to select</p>
+                                <input type="file" name="file" id="fileInput">
+                                <div class="file-preview" id="filePreview"></div>
+                                <% if (errors['file']) { %><span style="color: red;"><%= errors['file'] %></span><% } %>
+                            </div>
+
+
+                            <div class="box-footer text-center">
+                                <button type="submit" class="btn btn-success">Save</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>

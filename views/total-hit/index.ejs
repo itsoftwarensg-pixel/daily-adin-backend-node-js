@@ -1,0 +1,94 @@
+<!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Content
+            <small>Top Hit Contents</small>
+        </h1>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="box box-info">
+                    <div class="box-header">
+                        <div style="display: flex; justify-content: space-between; align-items: center">
+                            <div style="display: flex; justify-content: space-between; align-items: center">
+                                <h3 class="box-title">Top Hit Contents</h3>
+                            </div>
+                            <div style="display: flex; gap:10px; align-items: center">
+                                <form method="GET" action="<%= '/dashboard/bn-content/total-hits' %>" id="categorySearchForm" class="form-inline">
+                                    <div class="form-group">
+                                        <% if (request('days')) { %>
+                                            <input type="hidden" name="days" value="<%= request('days') %>">
+                                        <% } %>
+                                        <select class="form-control" name="category_id" id="category" onchange="searchByCategory()">
+                                            <option value="">All Category</option>
+                                            <% for (const [key, category] of categories.entries()) { %>
+                                                <option value="<%= category?.id %>" <%= request('category_id') == category?.id ? 'selected' : '' %>>
+                                                    <%= category?.name %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                    </div>
+                                    <a class="btn btn-default" href="<%= '/dashboard/bn-content/total-hits' %>">Reset</a>
+                                </form>
+
+                                
+                                <form action="<%= '/dashboard/bn-content/total-hits' %>" method="GET">
+                                    <input type="hidden" name="days" value="7">
+                                    <% if (request('category_id')) { %>
+                                        <input type="hidden" name="category_id" value="<%= request('category_id') %>">
+                                    <% } %>
+                                    <button type="submit" class="btn btn-primary">Last 7 Days</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="box-body table-responsive no-padding">
+                        <div class="col-sm-12">
+                            <% if (Object.keys(bnContents).length > 0) { %>
+                                <table class="table table-hover">
+                                    <tbody>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Category</th>
+                                        <th>Sub Category</th>
+                                        <th style="width:35%">Content Heading</th>
+                                        <th>Total Hit</th>
+                                        <th>প্রকাশিত</th>
+                                    </tr>
+                                    <% for (const [key, bnContent] of bnContents.entries()) { %>
+                                        <tr>
+                                            <td style="width: 70px"><span class="text-red"><%= bnContent?.id %></span>
+                                            </td>
+                                            <td><%= bnContent?.category?.name ?? 'N/A' %></td>
+                                            <td><%= (bnContent?.subCategory)?.name ?? 'N/A' %></td>
+                                            <td><%= bnContent?.heading %></td>
+                                            <td><%= bnContent?.report_hits %></td>
+                                            <td>
+                                                <strong
+                                                    class="text-light-blue"><%= bnContent?.created_at? bangla(bnContent?.created_at) : '' %></strong>
+                                            </td>
+                                        </tr>
+                                    <% } %>
+                                    </tbody>
+                                </table>
+                                <div class="box-footer text-center">
+                                    
+                                    <%- include("../pagination") %>
+                                </div>
+                            <% } else { %>
+                                <div class="text-center bg-white" style="padding:60px 20px">
+    <i class="align-sub fa fa-bitbucket text-muted" style="font-size:40px"></i>
+    <h6 class="text-muted text-center mx-auto mt-15 fw-500"><b>No data found!</b></h6>
+</div>
+
+                            <% } %>
+                        </div>
+                    </div><!-- /.box-body -->
+                </div>
+            </div>
+        </div>
+    </section>

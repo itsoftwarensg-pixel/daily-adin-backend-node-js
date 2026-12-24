@@ -1,0 +1,128 @@
+<!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Dashboard
+            <small>User - Edit User</small>
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="<%= '/dashboard/user' %>"><i class="fa fa-dashboard fa-fw"></i>All  User</a></li>
+            <li class="active">Edit User</li>
+        </ol>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-sm-6 col-sm-offset-3">
+                <div class="box box-primary">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Edit User</h3>
+                    </div>
+
+                    <!-- form start -->
+                    <form role="form" action="<%= '/dashboard/user/' + subject?.id + '' %>" method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="_token" value="<%= csrf %>">
+                        <input type="hidden" name="_method" value="PUT">
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="email">Email</label>
+                                        <input type="email" class="form-control" id="email" name="email" placeholder="Enter email address" value="<%= subject?.email %>">
+                                        <% if (errors['email']) { %><span style="color: red;"><%= errors['email'] %></span><% } %>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label>User Type</label>
+                                        <select class="form-control" name="role_id">
+                                            <option value="">Select Type</option>
+                                            <% for (const role of roles) { %>
+                                                <option value="<%= role?.id %>" <%= (subject?.role_id == role?.id) ? 'selected' : '' %>>
+                                                    <%= role?.name %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['role_id']) { %><span style="color: red;"><%= errors['role_id'] %></span><% } %>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="name">Name</label>
+                                        <input type="text" class="form-control" id="name" name="name" placeholder="Enter name" value="<%= subject?.name %>">
+                                        <% if (errors['name']) { %><span style="color: red;"><%= errors['name'] %></span><% } %>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="phone">Phone</label>
+                                        <input type="text" class="form-control" id="phone" name="phone" placeholder="Enter phone number" value="<%= subject?.phone %>">
+                                        <% if (errors['phone']) { %><span style="color: red;"><%= errors['phone'] %></span><% } %>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="password">New Password</label>
+                                        <input type="password" class="form-control" id="password" name="password" placeholder="Password">
+                                        <% if (errors['password']) { %><span style="color: red;"><%= errors['password'] %></span><% } %>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="password_confirmation">Confirm Password</label>
+                                        <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" placeholder="Confirm Password" >
+                                        <% if (errors['password_confirmation']) { %><span style="color: red;"><%= errors['password_confirmation'] %></span><% } %>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="photo">File input</label>
+                                        <input type="file" id="photo" name="photo" onchange="getPreview('photo','photoPreview', 'none')">
+                                        <p class="help-block text-red">Image Size must be less than 50KB.<br>Dimension 215x215px</p>
+                                        <% if (errors['photo']) { %><span style="color: red;"><%= errors['photo'] %></span><% } %>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group text-right">
+                                        <label for="photoPreview">Preview Image : &nbsp;</label>
+                                        <img src="<%= subject?.photo ? asset('uploads/' +  subject?.photo) : asset('adminAssets/no_image.png') %>" class="img-responsive img-thumbnail" id="photoPreview" alt="Preview" title="Default Image" style="width: 100px; height: 100px;" />
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="status">Lock Status</label>
+                                        <select id="status" class="form-control" name="status">
+                                            <% for (const status of statuses) { %>
+                                                <option value="<%= status['id'] %>" <%= (subject?.status == status['id']) ? 'selected' : '' %>>
+                                                    <%= status['name'] %>
+                                                </option>
+                                            <% } %>
+                                        </select>
+                                        <% if (errors['status']) { %><span style="color: red;"><%= errors['status'] %></span><% } %>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- /.box-body -->
+
+                        <div class="box-footer text-center">
+                            <a href="<%= '/dashboard/user' %>" class="btn btn-primary pull-left">Back</a>
+                            <!--  -->
+                            <button type="submit" class="btn btn-success pull-right">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>

@@ -1,0 +1,57 @@
+<!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Admin
+            <small>Profile - Change Photo</small>
+        </h1>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="text-center">
+                    <% if (user?.photo) { %>
+                        <img src="<%= asset('uploads/' +  user?.photo) %>" class="profile-user-img img-responsive" alt="<%= user?.name %>">
+                    <% } else { %>
+                        <img src="<%= asset('adminAssets/no_image.png') %>" class="profile-user-img img-responsive" alt="User Image">
+                    <% } %>
+                    <h3 class="profile-username text-center"><%= user?.name %></h3>
+                    <p class="text-muted text-center"><%= user?.email %></p>
+                </div>
+
+                <% if (errors['photo']) { %><span style="color: red;"><%= errors['photo'] %></span><% } %>
+
+                <div class="box">
+                    <form role="form" action="<%= '/dashboard/change-photo' %>" method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="_token" value="<%= csrf %>">
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="userImg">File input</label>
+                                        <input type="file" id="photo" name="photo" onchange="getPreview('photo','photoPreview', 'none')">
+                                        <p class="help-block text-red">Image Size must be less than 50KB.<br>Dimension 215x215px</p>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group text-right">
+                                        <label for="photoPreview">Preview Image : &nbsp;</label>
+                                        <img src="<%= asset('adminAssets/no_image.png') %>" class="img-responsive img-thumbnail" id="photoPreview" name="photoPreview" style="height: 100px;">
+                                        <input type="hidden" name="hidden_img" value="">
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- /.box-body -->
+                        <div class="box-footer">
+                            <div style="display: flex; justify-content: space-between; gap: 10px;align-items: center;">
+                                <a href="<%= '/dashboard/profile' %>" class="btn btn-primary btn-block">Back</a>
+                                <button type="submit" class="btn btn-success btn-block" style="margin-top:0">Update</button>
+                            </div>
+                        </div>
+                    </form>
+                </div><!-- /.box -->
+            </div>
+        </div>
+    </section>

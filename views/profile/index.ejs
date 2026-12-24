@@ -1,0 +1,61 @@
+<!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Admin
+            <small>Profile</small>
+        </h1>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+
+                <!-- Profile Image -->
+                <div class="">
+                    <div class="box-body box-profile">
+                        <% if (user?.photo) { %>
+                            <img src="<%= asset('uploads/' +  user?.photo) %>" class="profile-user-img img-responsive" alt="<%= user?.name %>">
+                        <% } else { %>
+                            <img src="<%= asset('adminAssets/no_image.png') %>" class="profile-user-img img-responsive" alt="User Image">
+                        <% } %>
+
+                        <h3 class="profile-username text-center"><%= user?.name %></h3>
+
+                        <p class="text-muted text-center"><%= user?.email %></p>
+
+                        <ul class="list-group list-group-unborderedd">
+                            <li class="list-group-item">
+                                <b>Name</b> <span class="pull-right"><%= user?.name %></span>
+                            </li>
+                            <li class="list-group-item">
+                                <b>Role</b> <span class="pull-right"><%= user.role %></span>
+                            </li>
+                            <li class="list-group-item">
+                                <b>Username(Email)</b> <span class="pull-right"><%= user?.email %></span>
+                            </li>
+                            <li class="list-group-item">
+                                <b>Phone</b> <span class="pull-right"><%= user?.phone %></span>
+                            </li>
+                            <li class="list-group-item">
+                                <b>Member since</b> <span class="pull-right"><%= user.joined %></span>
+                            </li>
+                            <li class="list-group-item">
+                                <b>Last updated</b>
+                                <span class="pull-right">
+                                    <%= user?.updated_at ? english(user?.updated_at) : '' %>
+                                </span>
+                            </li>
+                        </ul>
+
+                        <div style="display: flex; justify-content: space-between; gap: 10px;align-items: center;">
+                            <a href="<%= '/dashboard/change-photo' %>" class="btn bg-blue btn-block"><b>Change Photo</b></a>
+                            <a href="<%= '/dashboard/edit-profile' %>" class="btn bg-purple btn-block" style="margin-top:0"><b>Edit Profile</b></a>
+                            <a href="<%= '/dashboard/change-password' %>" class="btn bg-maroon btn-block" style="margin-top:0"><b>Change Password</b></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>

@@ -1,0 +1,84 @@
+<!--Breadcrumb -->
+    <section class="content-header">
+        <h1>
+            Photo
+            <small>All Category</small>
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="<%= '/dashboard/photo-category/create' %>"><i class="fa fa-dashboard fa-fw"></i>Add Photo Category</a></li>
+            <li class="active">Photo Category List</li>
+        </ol>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12 col-sm-10 col-sm-offset-1">
+                <div class="box box-success">
+                    <div class="box-header">
+                        <h3 class="box-title">All Photo Category</h3>
+                    </div>
+
+                    <div class="box-body table-responsive no-padding">
+                        <div class="col-sm-12">
+                            <% if (Object.keys(categories).length > 0) { %>
+                                <table class="table table-condensed table-hover">
+                                    <tbody>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Slug</th>
+                                        <th>Status</th>
+                                        <th style="width: 116px;text-align: center">Action</th>
+                                    </tr>
+                                    <% for (const [key, category] of categories.entries()) { %>
+                                        <tr>
+                                            <td><%= key + 1 %></td>
+                                            <td><%= category?.name %></td>
+                                            <td><%= category?.slug %></td>
+                                            <td>
+                                                <% if (category?.status == 1) { %>
+                                                    <span class="label label-success">Active</span>
+                                                <% } else { %>
+                                                    <span class="label label-danger">Inactive</span>
+                                                <% } %>
+                                            </td>
+                                            <td>
+                                                <a href="<%= '/dashboard/photo-category/' + category?.id + '/edit' %>" class="btn btn-default btn-sm">Edit</a>
+                                                 |
+                                                <% if (user?.role_id == 1) { %>
+                                                    <form action="<%= '/dashboard/photo-category/' + category?.id + '' %>"
+                                                          method="POST" style="display: inline;">
+                                                        <input type="hidden" name="_token" value="<%= csrf %>">
+                                                        <input type="hidden" name="_method" value="DELETE">
+                                                        <button
+                                                            class="btn btn-danger btn-sm"
+                                                            type="submit"
+                                                            onclick="return confirm('Are you sure to delete?')"
+                                                        >
+                                                            Delete
+                                                        </button>
+                                                    </form>
+                                                <% } %>
+                                            </td>
+                                        </tr>
+                                    <% } %>
+                                    </tbody>
+                                </table>
+                                <div class="box-footer text-center">
+                                    
+                                    <%- include("../pagination") %>
+                                </div>
+                            <% } else { %>
+                                <div class="text-center bg-white" style="padding:60px 20px">
+    <i class="align-sub fa fa-bitbucket text-muted" style="font-size:40px"></i>
+    <h6 class="text-muted text-center mx-auto mt-15 fw-500"><b>No data found!</b></h6>
+</div>
+
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>

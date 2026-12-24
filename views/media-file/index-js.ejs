@@ -1,0 +1,19 @@
+<script>
+        function copyToClipboard(link) {
+            console.log(link)
+            let dummy = document.createElement('input'),
+                text = link;
+
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+
+            let x = document.getElementById("snackbar");
+            x.style.display = 'block';
+            setTimeout(function() {
+                x.style.display = 'none';
+            }, 2000);
+        }
+    </script>

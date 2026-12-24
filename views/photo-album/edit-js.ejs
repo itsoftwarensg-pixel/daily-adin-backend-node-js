@@ -1,0 +1,105 @@
+<script src="<%= asset('adminAssets/plugins/ckeditor/ckeditor.js') %>"></script>
+    <script>
+        // Activate CKEditor
+        $(function() {
+            $('.ckEditor').each(function(){
+                CKEDITOR.replace($(this).attr('id'));
+            });
+        });
+
+        // Select2
+        $('#photo_category_id').select2({ placeholder: "Select category" });
+    </script>
+
+    
+    <script>
+        const defaultImg = '<%= asset('adminAssets/no_image.png') %>';
+        let blockIndex = <%= Object.keys(photoAlbum?.contents).length %>;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('add_more_photo').addEventListener('click', addContentBlock);
+
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    btn.closest('.well').remove();
+                });
+            });
+        });
+
+        function addContentBlock() {
+            const wrapper = document.getElementById('photo_container');
+            const div = document.createElement('div');
+            div.className = 'well mb-2';
+            div.innerHTML = `
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <input type="text" name="contents[${blockIndex}][caption]" required class="form-control" placeholder="Caption">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="contents[${blockIndex}][photographer]" required class="form-control" placeholder="Photographer">
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Show at Home</label>
+                                    <select name="contents[${blockIndex}][show_at_home]" class="form-control">
+                                        <% for (const status of yesNo) { %>
+                                            <option value="<%= status['id'] %>" <%= status['id'] === 2 ? 'selected' : '' %>><%= status['name'] %></option>
+                                        <% } %>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Photo of the Day</label>
+                                    <select name="contents[${blockIndex}][photo_of_the_day]" class="form-control">
+                                        <% for (const status of yesNo) { %>
+                                            <option value="<%= status['id'] %>" <%= status['id'] === 2 ? 'selected' : '' %>><%= status['name'] %></option>
+                                        <% } %>
+                                    </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                        <div class="row">
+                            <div class="col-sm-8">
+                                <div class="form-group">
+                                    <label>Upload Image:</label>
+                                    <input type="file" name="contents[${blockIndex}][image]" required id="contents_${blockIndex}" accept="image/*" class="form-control"
+                                        onchange="previewImage(this, 'preview_${blockIndex}')">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group text-right">
+                                    <img src="${defaultImg}" id="preview_${blockIndex}"
+                                        class="img-responsive img-thumbnail" style="width: 100px;" alt="Preview">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-1 text-right">
+                        <button type="button" class="btn btn-danger remove-btn"><i class="fa fa-trash"></i></button>
+                    </div>
+                </div>
+            `;
+
+            // Append the new div to the wrapper
+            wrapper.appendChild(div);
+            // Add event listener to remove button
+            div.querySelector('.remove-btn').addEventListener('click', () => div.remove());
+            // Increment blockIndex for the next block
+            blockIndex++;
+        }
+
+        // Image preview
+        function previewImage(input, targetId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = e => document.getElementById(targetId).src = e.target.result;
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>

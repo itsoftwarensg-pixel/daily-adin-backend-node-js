@@ -1,0 +1,135 @@
+<script src="<%= asset('adminAssets/plugins/ckeditor/ckeditor.js') %>"></script>
+
+    
+    <script type="text/javascript">
+        $(function() {
+            $('.ckEditor').each(function(){
+                CKEDITOR.replace( $(this).attr('id') );
+            });
+        });
+    </script>
+
+    
+    <script>
+        $(document).ready(function () {
+            $('#photo_category_id').select2({
+                placeholder: "Select category",
+            });
+        });
+    </script>
+
+    
+
+    
+    <script type="text/javascript">
+        // Start blockIndex from old contents count if validation failed
+        let blockIndex = <%= Object.keys(oldContents).length %>;
+        const defaultImg = '<%= defaultImg %>';
+
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('add_more_photo').addEventListener('click', addContentBlock);
+
+            // Attach remove event to any old blocks
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const wrapper = document.getElementById('photo_container');
+                    wrapper.removeChild(btn.closest('.well'));
+                });
+            });
+        });
+
+        function addContentBlock() {
+            const wrapper = document.getElementById('photo_container');
+
+            const div = document.createElement('div');
+            div.className = 'well mb-2';
+            div.innerHTML = `
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <input type="text" name="contents[${blockIndex}][caption]" class="form-control" placeholder="Caption">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="contents[${blockIndex}][photographer]" class="form-control" placeholder="Photographer">
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Show at Home</label>
+                                <select name="contents[${blockIndex}][show_at_home]" class="form-control">
+                                    <option value="1">Yes</option>
+                                    <option value="2" selected>No</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Photo of the Day</label>
+                                <select name="contents[${blockIndex}][photo_of_the_day]" class="form-control">
+                                    <option value="1">Yes</option>
+                                    <option value="2" selected>No</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-5">
+                    <div class="row">
+                        <div class="col-sm-8">
+                            <div class="form-group">
+                                <label>Upload Image:</label>
+                                <input
+                                    type="file"
+                                    name="contents[${blockIndex}][image]"
+                                    id="contents_${blockIndex}"
+                                    accept="image/*"
+                                    class="form-control"
+                                    onchange="previewImage(this, 'preview_${blockIndex}')"
+                                />
+                                <!--<p class="help-block text-yellow">
+                                    Dimension: <span class="text-red">500x840px</span> |
+                                    Image must be smaller than <span class="text-red">300KB</span>
+                                </p>-->
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group text-right">
+                                <img
+                                    src="${defaultImg}"
+                                    id="preview_${blockIndex}"
+                                    class="img-responsive img-thumbnail"
+                                    style="width: 100px;"
+                                    alt="Preview"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-1 text-right">
+                    <button type="button" class="btn btn-danger remove-btn"><i class="fa fa-trash"></i></button>
+                </div>
+            </div>
+        `;
+
+            wrapper.appendChild(div);
+
+            // Attach remove event for this new block
+            div.querySelector('.remove-btn').addEventListener('click', function () {
+                wrapper.removeChild(div);
+            });
+
+            blockIndex++;
+        }
+
+        // Image preview function
+        function previewImage(input, targetId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = e => document.getElementById(targetId).src = e.target.result;
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>

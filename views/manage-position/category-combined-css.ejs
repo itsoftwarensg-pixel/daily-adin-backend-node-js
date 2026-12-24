@@ -1,0 +1,47 @@
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <style>
+        .todo-list>li {
+            background: #f4f4f4;
+            border-left: 2px solid #e6e7e8;
+            color: #444;
+            padding: 10px;
+            margin-bottom: 5px;
+            cursor: move;
+            display: flex;
+            align-items: center;
+        }
+
+        .todo-list>li .serial {
+            margin-right: 10px;
+            font-weight: bold;
+            min-width: 25px;
+        }
+
+        .todo-list>li .handle {
+            margin-right: 10px;
+            cursor: move;
+        }
+
+        .todo-list>li .text {
+            display: inline-block;
+            margin-left: 5px;
+            font-weight: 600;
+            flex-grow: 1;
+        }
+
+        .todo-list>li .tools {
+            display: none;
+            float: right;
+            color: #dd4b39;
+        }
+
+        .todo-list>li:hover .tools {
+            display: block;
+        }
+
+        .input-highlight {
+            background-color: #f0fbf2ff !important;
+            border: 1px solid #3bffa7ff !important;
+            font-weight: bold;
+        }
+    </style>

@@ -1,0 +1,37 @@
+<script>
+        $(function() {
+            $('.toggle-status').click(function() {
+                var btn = $(this);
+                var eventId = btn.data('id');
+                var currentStatus = btn.data('status');
+
+                $.ajax({
+                    url: '<%= '/dashboard/manage-position/special-event/' + ':id' + '/toggle-status' %>'
+                        .replace(':id', eventId),
+                    type: 'POST',
+                    data: {
+                        _token: '<%= csrf %>'
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            console.log(response);
+                            var newStatus = response.active_status;
+                            btn.data('status', newStatus);
+
+                            if (newStatus == 1) {
+                                btn.removeClass('btn-default').addClass('btn-success').text(
+                                    'Active');
+                            } else {
+                                btn.removeClass('btn-success').addClass('btn-default').text(
+                                    'Inactive');
+                            }
+                        }
+                    },
+                    error: function(xhr) {
+                        console.log(xhr.responseText);
+                        alert('Failed to toggle status');
+                    }
+                });
+            });
+        });
+    </script>

@@ -1,0 +1,72 @@
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script>
+        $(function() {
+            $("#contentSearch").autocomplete({
+                source: "<%= '/dashboard/manage-position/search' %>",
+                minLength: 2,
+                select: function(event, ui) {
+                    $(this).data('selected-id', ui.item.id);
+                    $(this).data('selected-label', ui.item.label);
+                }
+            });
+
+            $("#btnAddItem").click(function(e) {
+                e.preventDefault();
+                var contentID = $("#contentSearch").data('selected-id');
+                var contentLabel = $("#contentSearch").data('selected-label');
+                if (!contentID) return;
+
+                var li = '<li data-id="' + contentID + '">' +
+                    '<span class="serial"></span>' +
+                    '<span class="handle"><i class="fa fa-ellipsis-v"></i> <i class="fa fa-ellipsis-v"></i></span>' +
+                    '<span class="text">' + contentLabel + '</span>' +
+                    '<div class="tools"><i class="fa fa-trash-o remove-item" style="cursor: pointer;"></i></div>' +
+                    '</li>';
+
+                var pos = parseInt($("#addAtPosition").val());
+                if (pos && pos <= $('#content-list li').length) {
+                    $('#content-list li').eq(pos - 1).before(li);
+                } else {
+                    $('#content-list').append(li);
+                }
+
+                $("#contentSearch").val('').data('selected-id', null);
+                updateIds();
+            });
+
+            $(document).on('click', '.remove-item', function() {
+                $(this).closest('li').remove();
+                updateIds();
+            });
+
+            $("#content-list").sortable({
+                handle: ".handle",
+                update: function() {
+                    updateIds();
+                }
+            });
+
+            function updateIds() {
+                var ids = [];
+                var count = $('#content-list li').length;
+                $('#content-list li').each(function(index) {
+                    $(this).find('.serial').text(index + 1);
+                    ids.push($(this).data('id'));
+                });
+                $('#ids_input').val(ids.join(','));
+
+                // Update Position Selector
+                var $posSelect = $("#addAtPosition");
+                var currentVal = $posSelect.val();
+                $posSelect.empty();
+                for (var i = 1; i <= count + 1; i++) {
+                    $posSelect.append('<option value="' + i + '">Pos ' + i + '</option>');
+                }
+                if (currentVal <= count + 1) {
+                    $posSelect.val(currentVal);
+                } else {
+                    $posSelect.val(count + 1);
+                }
+            }
+        });
+    </script>

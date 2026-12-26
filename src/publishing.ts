@@ -200,8 +200,8 @@ export async function refresh(id: number | null) {
     );
     const { NEWS_REVALIDATION_URL: url, NEWS_REVALIDATION_SECRET: secret } =
       process.env;
-    if (url && secret)
-      await fetch(url, {
+    if (url && secret) {
+      const response = await fetch(url, {
         method: "POST",
         headers: {
           Authorization: "Bearer " + secret,
@@ -211,6 +211,14 @@ export async function refresh(id: number | null) {
         redirect: "error",
         signal: AbortSignal.timeout(3000),
       });
+      if (!response.ok)
+        console.warn(
+          "News revalidation returned HTTP",
+          response.status,
+          "for article",
+          id,
+        );
+    }
   } catch {
     console.warn("News cache refresh failed for article", id);
   }

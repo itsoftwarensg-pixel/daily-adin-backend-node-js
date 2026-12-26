@@ -275,6 +275,8 @@ async function main() {
         "http://127.0.0.1:4124/api/v1/" + path.replace(/^POST /, ""),
         { method: post ? "POST" : "GET" },
       );
+      if (r.status === 204) assert.equal(await r.text(), "");
+      else assert.match(r.headers.get("content-type"), /^application\/json/);
       const actual = [r.status, r.status === 204 ? null : await r.json()];
       const diff = differences(expected[i], actual);
       if (diff.length || r.status >= 500) {

@@ -6,6 +6,7 @@
     <title>News Report - <%= subject?.name %></title>
     <style>
         body {
+            margin: 0;
             font-family: 'solaimanlipi', sans-serif;
             font-size: 11px;
             color: #333;
@@ -48,14 +49,15 @@
         }
 
         table thead {
-            background-color: #3c8dbc;
-            color: white;
+            background-color: white;
+            color: #333;
         }
 
         table th,
         table td {
             border: 1px solid #ddd;
-            padding: 6px;
+            padding: 5px 6px;
+            line-height: 1.35;
             text-align: left;
             vertical-align: top;
         }
@@ -63,6 +65,7 @@
         table th {
             font-weight: bold;
         }
+        tr, .summary-box { break-inside: avoid; }
 
         table tbody tr:nth-child(even) {
             background-color: #f9f9f9;

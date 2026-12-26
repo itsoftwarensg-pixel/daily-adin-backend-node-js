@@ -76,7 +76,7 @@ async function pdf(
     const bytes = await page.pdf({
       format: "A4",
       printBackground: true,
-      margin: { top: "14mm", bottom: "14mm", left: "14mm", right: "14mm" },
+      margin: { top: "10mm", bottom: "10mm", left: "10mm", right: "10mm" },
     });
     res.attachment(filename).send(Buffer.from(bytes));
   } finally {
@@ -136,19 +136,24 @@ reports.get(
         list.reduce((sum, row) => sum + Number(row[field]), 0),
     };
     const query =
-      "SELECT u.id,u.name,u.email,r.name roleName, " +
+      "SELECT u.*, " +
       "(SELECT COUNT(*) FROM bn_contents c WHERE c.created_by=u.id AND c.deleted_at IS NULL AND c.created_at BETWEEN ? AND ?) contents_count, " +
       "(SELECT COUNT(*) FROM bn_content_histories h WHERE h.user_id=u.id AND h.action='update' AND h.created_at BETWEEN ? AND ?) updates_count " +
-      "FROM users u LEFT JOIN roles r ON r.id=u.role_id AND r.deleted_at IS NULL WHERE u.deleted_at IS NULL";
+      "FROM users u WHERE u.deleted_at IS NULL";
     const slug = (name: string) => name.toLowerCase().replace(/[\\/\s]+/g, "-");
     if (req.params.id) {
-      const [subject] = await rows(query + " AND u.id=?", [
-        ...range,
-        ...range,
-        req.params.id,
-      ]);
+      const [subject] = await rows(
+        "SELECT id,name,email,role_id,contents_count,updates_count FROM (" +
+          query +
+          " AND u.id=?) report_user",
+        [...range, ...range, req.params.id],
+      );
       if (!subject) return res.sendStatus(404);
-      subject.role = { name: subject.roleName };
+      const [role] = await rows(
+        "SELECT name FROM roles WHERE id=? AND deleted_at IS NULL",
+        [subject.role_id],
+      );
+      subject.role = role;
       if (req.path.endsWith("/contents") || req.path.endsWith("/export-pdf")) {
         const partial = req.path.endsWith("/contents");
         const dated = !partial || (req.query.start_date && req.query.end_date);
@@ -204,14 +209,21 @@ reports.get(
       "SELECT id,name,email FROM users WHERE deleted_at IS NULL AND email NOT IN (?) ORDER BY name",
       [protectedEmails],
     );
+    // Match Eloquent's row projection during sorting, including ties. Only
+    // return report fields to Node, never the account credentials.
     const users = await rows(
-      query +
+      "SELECT id,name,email,role_id,contents_count,updates_count FROM (" +
+        query +
         " AND u.email NOT IN (?)" +
         (userId ? " AND u.id=?" : "") +
-        " ORDER BY contents_count DESC",
+        " ORDER BY contents_count DESC LIMIT 18446744073709551615) report_users",
       [...range, ...range, protectedEmails, ...(userId ? [userId] : [])],
     );
-    for (const user of users) user.role = { name: user.roleName };
+    const roles = await rows(
+      "SELECT id,name FROM roles WHERE deleted_at IS NULL",
+    );
+    for (const user of users)
+      user.role = roles.find((r) => r.id === user.role_id);
     const filename = "user-report-" + startDate + "-to-" + endDate;
     if (excel) {
       const { default: writeExcelFile } = await import("write-excel-file/node");
@@ -220,7 +232,7 @@ reports.get(
         ...users.map((u) => [
           u.name,
           u.email,
-          u.roleName ?? "N/A",
+          u.role?.name ?? "N/A",
           u.contents_count,
           u.updates_count,
         ]),

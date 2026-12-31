@@ -363,8 +363,8 @@ for (const resource of definitions) {
       }
       if (account)
         data.roles = await rows(
-          "SELECT * FROM roles WHERE deleted_at IS NULL AND status=1" +
-            (id ? "" : " AND id<>1"),
+          "SELECT * FROM roles WHERE deleted_at IS NULL AND status=1 ORDER BY id",
+            // Includes Admin (role_id 1) so admins can be created.
         );
       if (album)
         data.photoCategories = await rows(
@@ -424,7 +424,7 @@ for (const resource of definitions) {
       if (
         !(
           await rows(
-            "SELECT id FROM roles WHERE status=1 AND id<>1 AND id=? AND deleted_at IS NULL",
+            "SELECT id FROM roles WHERE status=1 AND id=? AND deleted_at IS NULL",
             [data.role_id],
           )
         ).length
